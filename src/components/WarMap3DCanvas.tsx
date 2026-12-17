@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
-import { Compass, Flame, Maximize2, Minus, Moon, Plus, RotateCcw } from "lucide-react";
+import { Compass, Flame, Maximize2, Minimize2, Minus, Moon, Plus, RotateCcw } from "lucide-react";
 import { buildUniqueEdges, computeChokepoints, getFrontlineIndices } from "@/lib/tactics";
 import {
   buildPathCurvePoints,
@@ -484,9 +484,12 @@ export function WarMap3DCanvas({
   heatmap = {},
   heightClass = "h-[580px]",
 }: WarMap3DCanvasProps) {
+  const wrapperRef = useRef<HTMLDivElement | null>(null);
   const mountRef = useRef<HTMLDivElement | null>(null);
   const [webglError, setWebglError] = useState<string | null>(null);
   const [hoverState, setHoverState] = useState<HoverState | null>(null);
+  const [isFullscreen, setIsFullscreen] = useState(false);
+  const [isExpandedFallback, setIsExpandedFallback] = useState(false);
 
   const controlsRef = useRef<OrbitControls | null>(null);
   const cameraRef = useRef<THREE.PerspectiveCamera | null>(null);
@@ -1020,6 +1023,55 @@ export function WarMap3DCanvas({
     };
   };
 
+  useEffect(() => {
+    const onFsChange = () => {
+      const active = document.fullscreenElement === wrapperRef.current;
+      setIsFullscreen(active);
+      if (!active) setIsExpandedFallback(false);
+    };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && isExpandedFallback) {
+        setIsExpandedFallback(false);
+      }
+    };
+    document.addEventListener("fullscreenchange", onFsChange);
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("fullscreenchange", onFsChange);
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [isExpandedFallback]);
+
+  const activeFullscreen = isFullscreen || isExpandedFallback;
+
+  const toggleFullscreen = async () => {
+    if (document.fullscreenElement === wrapperRef.current) {
+      await document.exitFullscreen().catch(() => {});
+      setIsFullscreen(false);
+      setIsExpandedFallback(false);
+      return;
+    }
+    if (isExpandedFallback) {
+      setIsExpandedFallback(false);
+      return;
+    }
+    const el = wrapperRef.current;
+    if (el && typeof el.requestFullscreen === "function") {
+      try {
+        await el.requestFullscreen();
+        return;
+      } catch {
+        // Fallback to full-viewport overlay if Fullscreen API is blocked
+      }
+    }
+    setIsExpandedFallback(true);
+  };
+
+  const selectedCastle = useMemo(
+    () => (selectedCastleIndex !== null ? castles.find((c) => c.index === selectedCastleIndex) ?? null : null),
+    [castles, selectedCastleIndex]
+  );
+
   if (webglError) {
     return (
       <div
@@ -1036,12 +1088,59 @@ export function WarMap3DCanvas({
 
   return (
     <div
-      className={`poe-panel relative w-full overflow-hidden rounded-xl ${heightClass} select-none`}
+      ref={wrapperRef}
+      className={`poe-panel select-none overflow-hidden ${
+        activeFullscreen
+          ? "fixed inset-0 z-50 h-screen w-screen rounded-none border-0 bg-[#070a0d]"
+          : `relative w-full rounded-xl ${heightClass}`
+      }`}
     >
       <div ref={mountRef} className="h-full w-full touch-none" />
 
-      {/* Camera Controls */}
+      {/* Selected Castle Compact Pill in Fullscreen Mode */}
+      {activeFullscreen && selectedCastle && (
+        <div className="pointer-events-none absolute left-4 top-4 z-10 flex items-center gap-3 rounded-lg border border-[#c89b3c]/50 bg-[#0b0d12]/90 px-3.5 py-2 text-xs shadow-xl backdrop-blur-md">
+          <img
+            src={FACTION_THEME[selectedCastle.faction].crestSrc}
+            alt={selectedCastle.faction}
+            className="h-8 w-8 rounded border border-[#c89b3c]/40 object-cover"
+          />
+          <div>
+            <div className="flex items-center gap-2">
+              <span className="font-display font-bold text-[#f3dfb8]">
+                CASTLE #{selectedCastle.index}
+              </span>
+              <span className={`font-semibold ${FACTION_THEME[selectedCastle.faction].textClass}`}>
+                {selectedCastle.faction}
+              </span>
+            </div>
+            <div className="font-mono-tech text-[11px] text-[#b4bac6]">
+              {selectedCastle.account} • {Math.round(selectedCastle.relativeStrength * 100)}% str •{" "}
+              {selectedCastle.commanders} cmd
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Camera & Fullscreen Controls */}
       <div className="absolute right-3 top-3 z-10 flex flex-col gap-1.5">
+        <button
+          type="button"
+          onClick={() => void toggleFullscreen()}
+          className={`flex h-8 w-8 items-center justify-center rounded-lg border transition ${
+            activeFullscreen
+              ? "border-[#e6be6a] bg-[#c89b3c] text-[#0a0b0e] shadow-lg"
+              : "border-[#c89b3c]/45 bg-[#10131b]/90 text-[#e6be6a] hover:border-[#e6be6a]"
+          }`}
+          aria-label={activeFullscreen ? "Exit fullscreen" : "Enter fullscreen"}
+          title={activeFullscreen ? "Exit fullscreen (Esc)" : "Fullscreen 3D Atlas"}
+        >
+          {activeFullscreen ? (
+            <Minimize2 className="h-4 w-4" />
+          ) : (
+            <Maximize2 className="h-4 w-4" />
+          )}
+        </button>
         <button
           type="button"
           onClick={() => zoomStep(0.78)}
@@ -1072,8 +1171,8 @@ export function WarMap3DCanvas({
       {/* Controls Hint & Legend */}
       <div className="pointer-events-none absolute bottom-3 left-3 z-10 flex flex-wrap items-center gap-3 rounded-lg border border-[#c89b3c]/30 bg-[#0b0d12]/90 px-3 py-1.5 text-[11px] text-[#c7bfae] backdrop-blur-sm">
         <span className="inline-flex items-center gap-1.5">
-          <Maximize2 className="h-3 w-3 text-[#c89b3c]" />
-          Left-Drag: Pan • Right-Drag: Rotate • Wheel: Zoom
+          <Compass className="h-3 w-3 text-[#c89b3c]" />
+          Left-Drag: Pan • Right-Drag: Rotate • Wheel: Zoom{activeFullscreen ? " • Esc: Exit Fullscreen" : ""}
         </span>
         <span className="hidden items-center gap-1.5 border-l border-white/10 pl-3 sm:inline-flex">
           <span className="h-2.5 w-2.5 rounded-full bg-[#4ea8de]" /> Ezomyte Bastion
@@ -1091,7 +1190,10 @@ export function WarMap3DCanvas({
         <div
           className="pointer-events-none absolute z-20 w-64 overflow-hidden rounded-lg border border-[#c89b3c]/65 bg-[#0c0a09]/95 shadow-2xl backdrop-blur-md"
           style={{
-            left: Math.min(hoverState.x + 18, 620),
+            left: Math.min(
+              hoverState.x + 18,
+              Math.max(16, (wrapperRef.current?.clientWidth ?? 900) - 276)
+            ),
             top: Math.max(12, hoverState.y - 18),
           }}
         >
