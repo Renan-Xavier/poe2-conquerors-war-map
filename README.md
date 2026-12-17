@@ -60,7 +60,7 @@ https://poe2-conquerors-war-map.vercel.app/overlay?league=conquerors&layout=full
    - `GITHUB_DATA_RAW_BASE`: Optional custom raw base URL override.
 
 ### 2. Enable 5-Minute History Collector & Discord Alerts ($0)
-The workflow at `.github/workflows/collect.yml` automatically creates an orphan `data` branch on its first run and records snapshots every 5 minutes without cluttering `main`.
+Copy the included workflow template at `docs/collect.workflow.yml` to `.github/workflows/collect.yml` in your repository. On its first run, it automatically creates an orphan `data` branch and records snapshots every 5 minutes without cluttering `main`.
 
 To enable **Discord Webhook** notifications in your GitHub repository settings:
 1. Go to **Settings → Secrets and variables → Actions**.
