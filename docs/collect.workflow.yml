@@ -1,0 +1,64 @@
+name: Collect PoE2 Conquerors Castle History
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: collect-war-data
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Prepare orphan data branch worktree
+        run: |
+          if git ls-remote --exit-code --heads origin data >/dev/null 2>&1; then
+            git fetch origin data
+            git worktree add data origin/data
+            git -C data checkout -B data origin/data
+          else
+            git worktree add --orphan -b data data
+          fi
+
+      - name: Collect live castles and send Discord alerts
+        env:
+          COLLECT_DATA_DIR: data
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          DISCORD_LEAGUES: ${{ vars.DISCORD_LEAGUES }}
+          DISCORD_EVENTS: ${{ vars.DISCORD_EVENTS }}
+          DISCORD_WATCH_ACCOUNTS: ${{ vars.DISCORD_WATCH_ACCOUNTS }}
+          PUBLIC_APP_URL: ${{ vars.PUBLIC_APP_URL }}
+        run: npm run collect
+
+      - name: Commit and push updated data branch
+        run: |
+          cd data
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if [ -n "$(git status --porcelain)" ]; then
+            git commit -m "chore(data): snapshot $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            git push origin data
+          else
+            echo "No snapshot changes to commit."
+          fi
