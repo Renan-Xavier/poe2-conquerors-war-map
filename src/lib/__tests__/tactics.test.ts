@@ -2,8 +2,10 @@ import { describe, expect, it } from "vitest";
 import {
   buildUniqueEdges,
   computeAccountHoldings,
+  computeCaptureActivityTimeline,
   computeChokepoints,
   computeLongestHeld,
+  computeRecentCaptures,
   computeSoftTargets,
   computeVulnerableDefenses,
   getFrontlineIndices,
@@ -117,5 +119,25 @@ describe("tactics graph engine", () => {
     expect(holdings[0].account).toBe("Warlord#1");
     expect(holdings[0].castles).toBe(2);
     expect(holdings[0].totalCommanders).toBe(80);
+  });
+
+  it("buckets live capture activity chronologically and sorts recent captures newest-first", () => {
+    const castles: Castle[] = [
+      makeCastle(1, "Ezomyte", [], { captured: "2026-12-14T02:00:00Z" }),
+      makeCastle(2, "Maraketh", [], { captured: "2026-12-14T04:00:00Z" }),
+      makeCastle(3, "Karui", [], { captured: "2026-12-16T20:00:00Z" }),
+      makeCastle(4, "Ezomyte", [], { captured: "2026-12-17T03:00:00Z" }),
+    ];
+
+    const recent = computeRecentCaptures(castles);
+    expect(recent.map((c) => c.index)).toEqual([4, 3, 2, 1]);
+
+    const buckets = computeCaptureActivityTimeline(castles, 8);
+    expect(buckets.length).toBeGreaterThanOrEqual(2);
+    const totalCount = buckets.reduce((acc, b) => acc + b.Ezomyte + b.Maraketh + b.Karui, 0);
+    expect(totalCount).toBe(4);
+    expect(buckets[buckets.length - 1].cumEzomyte).toBe(2);
+    expect(buckets[buckets.length - 1].cumMaraketh).toBe(1);
+    expect(buckets[buckets.length - 1].cumKarui).toBe(1);
   });
 });

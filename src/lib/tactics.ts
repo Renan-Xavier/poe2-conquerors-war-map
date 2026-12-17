@@ -367,3 +367,79 @@ export function computeAccountHoldings(castles: Castle[]): AccountHolding[] {
       return b.totalCommanders - a.totalCommanders;
     });
 }
+
+export interface CaptureActivityBucket {
+  startIso: string;
+  label: string;
+  Ezomyte: number;
+  Maraketh: number;
+  Karui: number;
+  cumEzomyte: number;
+  cumMaraketh: number;
+  cumKarui: number;
+}
+
+export function computeRecentCaptures(castles: Castle[]): Castle[] {
+  return [...castles].sort((a, b) => {
+    const ta = Date.parse(a.captured);
+    const tb = Date.parse(b.captured);
+    const va = Number.isFinite(ta) ? ta : 0;
+    const vb = Number.isFinite(tb) ? tb : 0;
+    return vb - va;
+  });
+}
+
+export function computeCaptureActivityTimeline(
+  castles: Castle[],
+  bucketCount = 12
+): CaptureActivityBucket[] {
+  const dated = castles
+    .map((c) => ({ castle: c, ts: Date.parse(c.captured) }))
+    .filter((item) => Number.isFinite(item.ts))
+    .sort((a, b) => a.ts - b.ts);
+
+  if (dated.length === 0) return [];
+
+  const minTs = dated[0].ts;
+  const maxTs = dated[dated.length - 1].ts;
+  const span = Math.max(3600 * 1000, maxTs - minTs);
+  const count = Math.max(2, Math.min(bucketCount, dated.length));
+  const step = span / count;
+
+  const rawBuckets = Array.from({ length: count }, (_, i) => {
+    const startMs = minTs + i * step;
+    const d = new Date(startMs);
+    const label = `${String(d.getUTCMonth() + 1).padStart(2, "0")}/${String(d.getUTCDate()).padStart(2, "0")} ${String(d.getUTCHours()).padStart(2, "0")}h`;
+    return {
+      startIso: d.toISOString(),
+      label,
+      Ezomyte: 0,
+      Maraketh: 0,
+      Karui: 0,
+      cumEzomyte: 0,
+      cumMaraketh: 0,
+      cumKarui: 0,
+    };
+  });
+
+  for (const { castle, ts } of dated) {
+    const idx = Math.min(count - 1, Math.max(0, Math.floor((ts - minTs) / step)));
+    if (castle.faction === "Ezomyte") rawBuckets[idx].Ezomyte += 1;
+    else if (castle.faction === "Maraketh") rawBuckets[idx].Maraketh += 1;
+    else if (castle.faction === "Karui") rawBuckets[idx].Karui += 1;
+  }
+
+  let cEz = 0;
+  let cMa = 0;
+  let cKa = 0;
+  for (const b of rawBuckets) {
+    cEz += b.Ezomyte;
+    cMa += b.Maraketh;
+    cKa += b.Karui;
+    b.cumEzomyte = cEz;
+    b.cumMaraketh = cMa;
+    b.cumKarui = cKa;
+  }
+
+  return rawBuckets;
+}

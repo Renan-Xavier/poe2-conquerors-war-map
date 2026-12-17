@@ -3,7 +3,12 @@
 import { useEffect, useMemo, useState } from "react";
 import { Award, Clock, Flame, History, Moon, Pause, Play, Swords, Trophy } from "lucide-react";
 import { decodeTimelapseFrame } from "@/lib/diff";
-import { computeAccountHoldings, computeLongestHeld } from "@/lib/tactics";
+import {
+  computeAccountHoldings,
+  computeCaptureActivityTimeline,
+  computeLongestHeld,
+  computeRecentCaptures,
+} from "@/lib/tactics";
 import { FACTION_THEME, formatDurationCompact, formatUtcTimestamp } from "@/lib/theme";
 import type { Castle, HistoryBundle, WarEvent } from "@/lib/types";
 import { WarMapCanvas } from "./WarMapCanvas";
@@ -49,6 +54,11 @@ export function TimelineRankings({ castles, history, onFocusCastle }: TimelineRa
   const [playing, setPlaying] = useState(false);
   const [speed, setSpeed] = useState<1 | 4 | 10>(1);
 
+  useEffect(() => {
+    setPlaying(false);
+    setFrameIndex(0);
+  }, [history?.league]);
+
   const clampedFrameIndex = Math.min(frameIndex, Math.max(0, frames.length - 1));
 
   useEffect(() => {
@@ -92,6 +102,15 @@ export function TimelineRankings({ castles, history, onFocusCastle }: TimelineRa
 
   const longestHeld = useMemo(() => computeLongestHeld(castles).slice(0, 10), [castles]);
   const topHoldings = useMemo(() => computeAccountHoldings(castles).slice(0, 10), [castles]);
+  const recentCaptures = useMemo(() => computeRecentCaptures(castles).slice(0, 25), [castles]);
+  const captureActivity = useMemo(
+    () => computeCaptureActivityTimeline(castles, 12),
+    [castles]
+  );
+  const maxBucketTotal = useMemo(
+    () => Math.max(1, ...captureActivity.map((b) => b.Ezomyte + b.Maraketh + b.Karui)),
+    [captureActivity]
+  );
 
   const mostContested = useMemo(() => {
     const heatmap = history?.stats.heatmap ?? {};
@@ -226,40 +245,132 @@ export function TimelineRankings({ castles, history, onFocusCastle }: TimelineRa
             </span>
           </div>
 
-          {/* Faction Dominance Chart */}
+          {/* Conquest Wave Activity (derived directly from live GGG captured timestamps) */}
           <div className="mt-4 rounded-lg border border-white/8 bg-[#0c0e14] p-3">
+            <div className="mb-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div>
+                <span className="font-semibold text-[#e6be6a]">
+                  Conquest Activity Timeline (Live Capture Waves)
+                </span>
+                <span className="ml-2 text-[11px] text-[#8f96a6]">
+                  When current strongholds were captured
+                </span>
+              </div>
+              <div className="flex items-center gap-3 font-mono-tech text-[10px] text-[#b4bac6]">
+                <span className="inline-flex items-center gap-1">
+                  <span className="h-2 w-2 rounded-sm bg-[#4ea8de]" /> Ezomyte
+                </span>
+                <span className="inline-flex items-center gap-1">
+                  <span className="h-2 w-2 rounded-sm bg-[#e09f3e]" /> Maraketh
+                </span>
+                <span className="inline-flex items-center gap-1">
+                  <span className="h-2 w-2 rounded-sm bg-[#d64545]" /> Karui
+                </span>
+              </div>
+            </div>
+
+            {captureActivity.length > 0 ? (
+              <div>
+                <div className="flex h-28 items-end gap-1.5 pt-2">
+                  {captureActivity.map((bucket) => {
+                    const total = bucket.Ezomyte + bucket.Maraketh + bucket.Karui;
+                    const ezH = (bucket.Ezomyte / maxBucketTotal) * 100;
+                    const maH = (bucket.Maraketh / maxBucketTotal) * 100;
+                    const kaH = (bucket.Karui / maxBucketTotal) * 100;
+                    return (
+                      <div
+                        key={bucket.startIso}
+                        className="group relative flex h-full flex-1 flex-col items-center justify-end"
+                        title={`${bucket.label} UTC — Total: ${total} (Ezomyte ${bucket.Ezomyte}, Maraketh ${bucket.Maraketh}, Karui ${bucket.Karui})`}
+                      >
+                        <div className="flex h-full w-full flex-col justify-end overflow-hidden rounded-t bg-white/[0.03]">
+                          {bucket.Karui > 0 && (
+                            <div
+                              style={{ height: `${kaH}%` }}
+                              className="w-full bg-[#d64545]/90 transition-all"
+                            />
+                          )}
+                          {bucket.Maraketh > 0 && (
+                            <div
+                              style={{ height: `${maH}%` }}
+                              className="w-full bg-[#e09f3e]/90 transition-all"
+                            />
+                          )}
+                          {bucket.Ezomyte > 0 && (
+                            <div
+                              style={{ height: `${ezH}%` }}
+                              className="w-full bg-[#4ea8de]/90 transition-all"
+                            />
+                          )}
+                        </div>
+                        <span className="mt-1 font-mono-tech text-[9px] text-[#8f96a6]">
+                          {total > 0 ? total : ""}
+                        </span>
+                      </div>
+                    );
+                  })}
+                </div>
+                <div className="mt-1 flex items-center justify-between font-mono-tech text-[10px] text-[#8f96a6]">
+                  <span>{captureActivity[0]?.label} UTC</span>
+                  <span>
+                    {captureActivity[Math.floor(captureActivity.length / 2)]?.label} UTC
+                  </span>
+                  <span>{captureActivity[captureActivity.length - 1]?.label} UTC</span>
+                </div>
+              </div>
+            ) : (
+              <div className="flex h-24 items-center justify-center text-xs text-[#8f96a6]">
+                Waiting for castle capture timestamps...
+              </div>
+            )}
+          </div>
+
+          {/* Faction Dominance Chart (from 5-min Collector History) */}
+          <div className="mt-3 rounded-lg border border-white/8 bg-[#0c0e14] p-3">
             <div className="mb-2 flex items-center justify-between text-xs">
-              <span className="font-semibold text-[#e6be6a]">Faction Dominance History</span>
+              <span className="font-semibold text-[#e6be6a]">
+                Faction Territory Over Time (Collector Snapshots)
+              </span>
               <span className="font-mono-tech text-[11px] text-[#9aa0ae]">
-                {timelinePoints.length} data points
+                {timelinePoints.length} snapshots
               </span>
             </div>
             {chartPaths ? (
-              <svg viewBox="0 0 600 140" className="h-32 w-full overflow-visible">
-                <path d={chartPaths.ez} fill="rgba(78, 168, 222, 0.72)" />
-                <path d={chartPaths.ma} fill="rgba(224, 159, 62, 0.72)" />
-                <path d={chartPaths.ka} fill="rgba(214, 69, 69, 0.72)" />
-              </svg>
+              <div>
+                <svg viewBox="0 0 600 140" className="h-28 w-full overflow-visible">
+                  <path d={chartPaths.ez} fill="rgba(78, 168, 222, 0.72)" />
+                  <path d={chartPaths.ma} fill="rgba(224, 159, 62, 0.72)" />
+                  <path d={chartPaths.ka} fill="rgba(214, 69, 69, 0.72)" />
+                </svg>
+                <div className="mt-1 flex items-center justify-between font-mono-tech text-[10px] text-[#8f96a6]">
+                  <span>{formatUtcTimestamp(timelinePoints[0].t)}</span>
+                  <span>
+                    {formatUtcTimestamp(timelinePoints[timelinePoints.length - 1].t)}
+                  </span>
+                </div>
+              </div>
             ) : (
-              <div className="flex h-24 items-center justify-center text-xs text-[#8f96a6]">
-                Dominance area chart activates automatically once 2+ collector snapshots are recorded.
+              <div className="flex h-20 items-center justify-center text-xs text-[#8f96a6]">
+                Dominance curve populates automatically as 5-minute collector snapshots accumulate.
               </div>
             )}
           </div>
         </section>
 
-        {/* Live Event Feed */}
+        {/* Live Event Feed & Latest Active Captures */}
         <section className="poe-panel flex flex-col rounded-xl p-4 xl:col-span-4">
           <div className="flex items-center justify-between">
             <h2 className="font-display text-base font-semibold text-[#f2e7d0]">
-              Recent War Events
+              {(history?.events.length ?? 0) > 0 ? "Recent War Events" : "Latest Live Captures"}
             </h2>
             <span className="font-mono-tech text-[11px] text-[#9aa0ae]">
-              {history?.events.length ?? 0} logged
+              {(history?.events.length ?? 0) > 0
+                ? `${history?.events.length ?? 0} diff events`
+                : `Top ${recentCaptures.length} newest`}
             </span>
           </div>
 
-          <div className="mt-3 flex-1 space-y-2 overflow-y-auto pr-1 max-h-[560px]">
+          <div className="mt-3 max-h-[680px] flex-1 space-y-2 overflow-y-auto pr-1">
             {(history?.events ?? []).slice(0, 40).map((ev) => {
               const badge = eventBadge(ev);
               return (
@@ -293,11 +404,42 @@ export function TimelineRankings({ castles, history, onFocusCastle }: TimelineRa
               );
             })}
 
-            {(!history || history.events.length === 0) && (
-              <div className="rounded-lg border border-dashed border-white/10 p-6 text-center text-xs text-[#8f96a6]">
-                No diff events recorded yet. Once the GitHub Actions collector runs across two
-                5-minute ticks, captures, Blood Moon surges, and sieges appear here automatically.
-              </div>
+            {(history?.events.length ?? 0) < 10 && recentCaptures.length > 0 && (
+              <>
+                {(history?.events.length ?? 0) > 0 && (
+                  <div className="pt-2 text-[10px] font-semibold uppercase tracking-wider text-[#c89b3c]">
+                    Latest Live Captures (GGG Timestamps)
+                  </div>
+                )}
+                {recentCaptures.map((castle) => (
+                  <button
+                    key={`live-cap-${castle.index}`}
+                    type="button"
+                    onClick={() => onFocusCastle(castle.index)}
+                    className="w-full rounded-lg border border-white/8 bg-white/[0.02] p-2.5 text-left transition hover:border-[#c89b3c]/50 hover:bg-white/[0.05]"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="inline-flex items-center gap-1 rounded-full border border-[#c89b3c]/40 bg-[#c89b3c]/15 px-2 py-0.5 text-[10px] font-semibold text-[#f3d48a]">
+                        <Swords className="h-3 w-3" /> Captured
+                      </span>
+                      <span className="font-mono-tech text-[10px] text-[#8f96a6]">
+                        {formatUtcTimestamp(castle.captured)}
+                      </span>
+                    </div>
+                    <div className="mt-1.5 text-xs text-[#ece4d4]">
+                      <strong className="font-mono-tech text-[#e6be6a]">#{castle.index}</strong>{" "}
+                      <span className={FACTION_THEME[castle.faction].textClass}>
+                        {castle.faction}
+                      </span>{" "}
+                      — <span className="font-mono-tech">{castle.account}</span>
+                    </div>
+                    <div className="mt-0.5 font-mono-tech text-[10px] text-[#8f96a6]">
+                      Block ({castle.blockX}, {castle.blockY}) •{" "}
+                      {Math.round(castle.relativeStrength * 100)}% str • {castle.commanders} cmd
+                    </div>
+                  </button>
+                ))}
+              </>
             )}
           </div>
         </section>
