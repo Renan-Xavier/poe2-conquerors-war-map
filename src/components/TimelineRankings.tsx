@@ -112,7 +112,10 @@ export function TimelineRankings({ castles, history, onFocusCastle }: TimelineRa
   }, [history]);
 
   // Build SVG stacked dominance chart paths
-  const timelinePoints = history?.stats.factionTimeline ?? [];
+  const timelinePoints = useMemo(
+    () => history?.stats.factionTimeline ?? [],
+    [history]
+  );
   const chartPaths = useMemo(() => {
     if (timelinePoints.length < 2) return null;
     const w = 600;
