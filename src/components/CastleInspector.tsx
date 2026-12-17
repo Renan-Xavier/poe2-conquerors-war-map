@@ -46,18 +46,19 @@ export function CastleInspector({
   const strengthPct = Math.round(castle.relativeStrength * 100);
 
   return (
-    <aside className="poe-panel flex flex-col rounded-xl p-4">
-      <div className="flex items-start justify-between gap-3">
+    <aside className="poe-panel flex flex-col overflow-hidden rounded-xl border-[#c89b3c]/40">
+      {/* Ornate PoE2 Valako-inspired Header Plaque */}
+      <div className="border-b border-[#c89b3c]/35 bg-gradient-to-b from-[#231914] via-[#171211] to-[#11131a] px-4 py-3.5">
         <div className="flex items-center gap-3">
           <img
             src={theme.crestSrc}
             alt={`${castle.faction} crest`}
-            className="h-12 w-12 rounded-lg border border-[#c89b3c]/40 object-cover"
+            className="h-12 w-12 rounded-lg border border-[#c89b3c]/55 object-cover shadow-lg"
           />
-          <div>
+          <div className="min-w-0">
             <div className="flex items-center gap-2">
-              <span className="font-mono-tech text-sm font-bold text-[#e6be6a]">
-                Castle #{castle.index}
+              <span className="font-display text-base font-bold tracking-wider text-[#f3dfb8]">
+                CASTLE #{castle.index}
               </span>
               <span
                 className={`rounded border px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider ${theme.badgeClass}`}
@@ -65,15 +66,17 @@ export function CastleInspector({
                 {castle.faction}
               </span>
             </div>
-            <div className="mt-0.5 text-xs text-[#9aa0ae]">
+            <div className="mt-0.5 text-xs text-[#b7aa94]">
               {theme.stronghold} • Block{" "}
-              <span className="font-mono-tech text-[#e4dccb]">
+              <span className="font-mono-tech text-[#ece4d4]">
                 ({castle.blockX}, {castle.blockY})
               </span>
             </div>
           </div>
         </div>
       </div>
+
+      <div className="flex flex-col p-4">
 
       {/* Tactical Status Badges */}
       <div className="mt-3 flex flex-wrap gap-1.5">
@@ -194,6 +197,7 @@ export function CastleInspector({
             <div className="text-xs text-[#8f96a6]">No adjacent castles in this league.</div>
           )}
         </div>
+      </div>
       </div>
     </aside>
   );

@@ -1,8 +1,9 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
+import dynamic from "next/dynamic";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Compass, Flame, History, Layers, Radar, Search } from "lucide-react";
+import { Box, Compass, Flame, History, Layers, Map as MapIcon, Radar, Search } from "lucide-react";
 import { getLeagueOrDefault } from "@/lib/leagues";
 import { computeChokepoints, getFrontlineIndices } from "@/lib/tactics";
 import { KNOWN_FACTIONS } from "@/lib/theme";
@@ -14,6 +15,19 @@ import { WarHeader } from "./WarHeader";
 import { type MapLayerMode, WarMapCanvas } from "./WarMapCanvas";
 
 type ActiveTab = "map" | "radar" | "timeline";
+type MapRenderMode = "2d" | "3d";
+
+const WarMap3DCanvas = dynamic(
+  () => import("./WarMap3DCanvas").then((mod) => mod.WarMap3DCanvas),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="poe-panel flex h-[580px] w-full items-center justify-center rounded-xl font-display text-sm tracking-widest text-[#c89b3c]">
+        FORGING 3D ATLAS TERRAIN...
+      </div>
+    ),
+  }
+);
 
 interface CastlesApiResponse {
   snapshot: WarSnapshot;
@@ -45,6 +59,7 @@ export function WarDashboard() {
     Number.isFinite(initialCastle) ? initialCastle : null
   );
   const [layerMode, setLayerMode] = useState<MapLayerMode>("factions");
+  const [mapMode, setMapMode] = useState<MapRenderMode>("2d");
   const [factionFilter, setFactionFilter] = useState<Faction | "ALL">("ALL");
   const [frontlineOnly, setFrontlineOnly] = useState(false);
   const [flagsOnly, setFlagsOnly] = useState(false);
@@ -207,6 +222,37 @@ export function WarDashboard() {
 
           {activeTab === "map" && (
             <div className="flex flex-wrap items-center gap-2">
+              <div
+                className="inline-flex rounded-lg border border-[#c89b3c]/45 bg-[#11141c] p-1 text-xs"
+                role="group"
+                aria-label="Map view mode"
+              >
+                <button
+                  type="button"
+                  onClick={() => setMapMode("2d")}
+                  className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 font-semibold transition ${
+                    mapMode === "2d"
+                      ? "bg-[#c89b3c] text-[#0a0b0e] shadow"
+                      : "text-[#c4bba8] hover:text-white"
+                  }`}
+                >
+                  <MapIcon className="h-3.5 w-3.5" />
+                  2D Map
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setMapMode("3d")}
+                  className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 font-semibold transition ${
+                    mapMode === "3d"
+                      ? "bg-[#c89b3c] text-[#0a0b0e] shadow"
+                      : "text-[#c4bba8] hover:text-white"
+                  }`}
+                >
+                  <Box className="h-3.5 w-3.5" />
+                  3D Atlas
+                </button>
+              </div>
+
               <div className="relative">
                 <Search className="pointer-events-none absolute left-2.5 top-2.5 h-3.5 w-3.5 text-[#8f96a6]" />
                 <input
@@ -305,17 +351,31 @@ export function WarDashboard() {
         {activeTab === "map" && (
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
             <div className="lg:col-span-8 xl:col-span-9">
-              <WarMapCanvas
-                castles={castles}
-                selectedCastleIndex={selectedCastleIndex}
-                onSelectCastle={handleSelectCastle}
-                layerMode={layerMode}
-                factionFilter={factionFilter}
-                frontlineOnly={frontlineOnly}
-                flagsOnly={flagsOnly}
-                searchQuery={searchQuery}
-                heatmap={history?.stats.heatmap}
-              />
+              {mapMode === "3d" ? (
+                <WarMap3DCanvas
+                  castles={castles}
+                  selectedCastleIndex={selectedCastleIndex}
+                  onSelectCastle={handleSelectCastle}
+                  layerMode={layerMode}
+                  factionFilter={factionFilter}
+                  frontlineOnly={frontlineOnly}
+                  flagsOnly={flagsOnly}
+                  searchQuery={searchQuery}
+                  heatmap={history?.stats?.heatmap}
+                />
+              ) : (
+                <WarMapCanvas
+                  castles={castles}
+                  selectedCastleIndex={selectedCastleIndex}
+                  onSelectCastle={handleSelectCastle}
+                  layerMode={layerMode}
+                  factionFilter={factionFilter}
+                  frontlineOnly={frontlineOnly}
+                  flagsOnly={flagsOnly}
+                  searchQuery={searchQuery}
+                  heatmap={history?.stats?.heatmap}
+                />
+              )}
             </div>
             <div className="lg:col-span-4 xl:col-span-3">
               <CastleInspector
