@@ -93,4 +93,26 @@ describe("discord alert engine", () => {
     expect(skipped).toEqual({ sentBatches: 0, sentEvents: 0 });
     expect(calls).toEqual([]);
   });
+
+  it("matches nothing when leagues/eventTypes are empty and rejects non-http(s) embed URLs", () => {
+    const events = [makeEvent({ id: "1", league: "conquerors", type: "capture" })];
+    expect(
+      filterDiscordEvents(events, {
+        webhookUrl: "https://discord.com/api/webhooks/test/token",
+        leagues: [],
+        eventTypes: ["capture"],
+      })
+    ).toEqual([]);
+
+    expect(
+      filterDiscordEvents(events, {
+        webhookUrl: "https://discord.com/api/webhooks/test/token",
+        leagues: ["conquerors"],
+        eventTypes: [],
+      })
+    ).toEqual([]);
+
+    const embeds = buildDiscordEmbeds(events, "javascript:alert(1)");
+    expect(embeds[0].url).toBeUndefined();
+  });
 });

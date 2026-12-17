@@ -96,4 +96,39 @@ describe("poe-api normalization", () => {
     expect(summary.counts.Karui).toBe(1);
     expect(summary.underAttackCount).toBe(1);
   });
+
+  it("rejects null/empty/non-integer indices, deduplicates indices, and guards Infinity commanders", () => {
+    const snap = parseRawCastlesPayload(
+      {
+        meta: { last_update: "2026-12-17T03:05:00Z" },
+        data: [
+          { index: null, block_x: null, block_y: "", faction: "Ezomyte" },
+          { index: -1, block_x: 0, block_y: 0, faction: "Ezomyte" },
+          { index: 1.5, block_x: 0, block_y: 0, faction: "Ezomyte" },
+          {
+            index: 0,
+            block_x: 1,
+            block_y: 2,
+            faction: "Ezomyte",
+            account: "First#1",
+            commanders: Infinity,
+          },
+          {
+            index: 0,
+            block_x: 9,
+            block_y: 9,
+            faction: "Karui",
+            account: "Duplicate#2",
+            commanders: 5,
+          },
+        ],
+      },
+      league
+    );
+
+    expect(snap.castles).toHaveLength(1);
+    expect(snap.castles[0].index).toBe(0);
+    expect(snap.castles[0].account).toBe("First#1");
+    expect(snap.castles[0].commanders).toBe(0);
+  });
 });

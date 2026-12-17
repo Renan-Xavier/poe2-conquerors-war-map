@@ -35,6 +35,9 @@ const BLOOD_MOON_COLOR = 0xdc2626;
 const UNDER_ATTACK_COLOR = 0xf59e0b;
 
 export function filterDiscordEvents(events: WarEvent[], config: DiscordConfig): WarEvent[] {
+  if (config.leagues.length === 0 || config.eventTypes.length === 0) {
+    return [];
+  }
   const leagueSet = new Set(config.leagues);
   const typeSet = new Set(config.eventTypes);
   const watchSet = new Set(
@@ -42,8 +45,8 @@ export function filterDiscordEvents(events: WarEvent[], config: DiscordConfig): 
   );
 
   return events.filter((ev) => {
-    if (leagueSet.size > 0 && !leagueSet.has(ev.league)) return false;
-    if (typeSet.size > 0 && !typeSet.has(ev.type)) return false;
+    if (!leagueSet.has(ev.league)) return false;
+    if (!typeSet.has(ev.type)) return false;
     if (watchSet.size > 0) {
       const currMatch = watchSet.has(ev.account.toLowerCase());
       const prevMatch = ev.previousAccount ? watchSet.has(ev.previousAccount.toLowerCase()) : false;
@@ -86,7 +89,8 @@ function getEmbedColor(ev: WarEvent): number {
 }
 
 export function buildDiscordEmbeds(events: WarEvent[], publicAppUrl?: string): DiscordEmbed[] {
-  const cleanBase = publicAppUrl?.trim().replace(/\/+$/, "");
+  const trimmed = publicAppUrl?.trim().replace(/\/+$/, "") ?? "";
+  const cleanBase = /^https?:\/\//i.test(trimmed) ? trimmed : "";
 
   return events.map((ev) => {
     const url = cleanBase

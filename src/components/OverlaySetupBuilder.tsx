@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, Check, Copy, ExternalLink, Tv } from "lucide-react";
 import { LEAGUES } from "@/lib/leagues";
@@ -28,10 +28,14 @@ export function OverlaySetupBuilder({ initialLeague }: OverlaySetupBuilderProps)
   });
   const [backdrop, setBackdrop] = useState<PreviewBackdrop>("gameplay");
   const [copied, setCopied] = useState(false);
+  const [origin, setOrigin] = useState("");
+
+  useEffect(() => {
+    setOrigin(window.location.origin);
+  }, []);
 
   const relativePath = useMemo(() => buildOverlayPath(config), [config]);
-  const fullUrl =
-    typeof window !== "undefined" ? `${window.location.origin}${relativePath}` : relativePath;
+  const fullUrl = origin ? `${origin}${relativePath}` : relativePath;
 
   const dims = LAYOUT_DIMENSIONS[config.layout];
 

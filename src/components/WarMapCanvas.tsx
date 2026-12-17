@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Maximize2, Minus, Plus } from "lucide-react";
 import { buildUniqueEdges, computeChokepoints, getFrontlineIndices } from "@/lib/tactics";
 import { FACTION_THEME } from "@/lib/theme";
@@ -126,11 +126,17 @@ export function WarMapCanvas({
     return FACTION_THEME[c.faction].hex;
   };
 
-  const handleWheel = (e: React.WheelEvent<SVGSVGElement>) => {
-    e.preventDefault();
-    const factor = e.deltaY < 0 ? 1.15 : 0.87;
-    setZoom((z) => Math.max(0.65, Math.min(4.2, Math.round(z * factor * 100) / 100)));
-  };
+  useEffect(() => {
+    const svg = svgRef.current;
+    if (!svg) return;
+    const onNativeWheel = (e: WheelEvent) => {
+      e.preventDefault();
+      const factor = e.deltaY < 0 ? 1.15 : 0.87;
+      setZoom((z) => Math.max(0.65, Math.min(4.2, Math.round(z * factor * 100) / 100)));
+    };
+    svg.addEventListener("wheel", onNativeWheel, { passive: false });
+    return () => svg.removeEventListener("wheel", onNativeWheel);
+  }, []);
 
   const handlePointerDown = (e: React.PointerEvent<SVGSVGElement>) => {
     if ((e.target as HTMLElement).dataset.node === "true") return;
@@ -238,8 +244,7 @@ export function WarMapCanvas({
       <svg
         ref={svgRef}
         viewBox="0 0 1000 760"
-        className={`relative h-full w-full ${dragging ? "cursor-grabbing" : "cursor-grab"}`}
-        onWheel={handleWheel}
+        className={`relative h-full w-full touch-none ${dragging ? "cursor-grabbing" : "cursor-grab"}`}
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerUp}

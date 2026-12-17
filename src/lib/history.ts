@@ -48,17 +48,39 @@ export async function loadFallbackLatestSnapshot(slug: LeagueSlug): Promise<WarS
   return readJsonFromSource<WarSnapshot>(`${slug}/latest.json`);
 }
 
+export function sanitizeHistoryStats(raw: unknown): HistoryStats {
+  const empty = createEmptyStats();
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
+    return empty;
+  }
+  const obj = raw as Partial<HistoryStats>;
+  return {
+    heatmap:
+      obj.heatmap && typeof obj.heatmap === "object" && !Array.isArray(obj.heatmap)
+        ? obj.heatmap
+        : empty.heatmap,
+    topConquerors:
+      obj.topConquerors && typeof obj.topConquerors === "object" && !Array.isArray(obj.topConquerors)
+        ? obj.topConquerors
+        : empty.topConquerors,
+    factionTimeline: Array.isArray(obj.factionTimeline) ? obj.factionTimeline : empty.factionTimeline,
+    totalCapturesRecorded:
+      typeof obj.totalCapturesRecorded === "number" && Number.isFinite(obj.totalCapturesRecorded)
+        ? obj.totalCapturesRecorded
+        : 0,
+  };
+}
+
 export async function loadLeagueHistory(slug: LeagueSlug): Promise<HistoryBundle> {
   const [events, timelapse, stats] = await Promise.all([
     readJsonFromSource<WarEvent[]>(`${slug}/events.json`),
     readJsonFromSource<TimelapseFrame[]>(`${slug}/timelapse.json`),
-    readJsonFromSource<HistoryStats>(`${slug}/stats.json`),
+    readJsonFromSource<unknown>(`${slug}/stats.json`),
   ]);
 
   const safeEvents = Array.isArray(events) ? events : [];
   const safeTimelapse = Array.isArray(timelapse) ? timelapse : [];
-  const safeStats: HistoryStats =
-    stats && typeof stats === "object" ? stats : createEmptyStats();
+  const safeStats = sanitizeHistoryStats(stats);
 
   return {
     league: slug,

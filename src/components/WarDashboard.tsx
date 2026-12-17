@@ -50,20 +50,24 @@ export function WarDashboard() {
   const [flagsOnly, setFlagsOnly] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
 
-  const loadData = useCallback(async (targetLeague: LeagueSlug) => {
+  const loadData = useCallback(async (targetLeague: LeagueSlug, signal?: AbortSignal) => {
     setLoading(true);
     setErrorMsg(null);
     try {
       const [castlesRes, historyRes] = await Promise.all([
-        fetch(`/api/castles?league=${encodeURIComponent(targetLeague)}`),
-        fetch(`/api/history?league=${encodeURIComponent(targetLeague)}`),
+        fetch(`/api/castles?league=${encodeURIComponent(targetLeague)}`, { signal }),
+        fetch(`/api/history?league=${encodeURIComponent(targetLeague)}`, { signal }),
       ]);
+
+      if (signal?.aborted) return;
 
       if (!castlesRes.ok) {
         throw new Error(`Castles API failed with HTTP ${castlesRes.status}`);
       }
 
       const castlesData = (await castlesRes.json()) as CastlesApiResponse;
+      if (signal?.aborted) return;
+
       setSnapshot(castlesData.snapshot);
       setSummary(castlesData.summary);
       setStale(Boolean(castlesData.stale));
@@ -71,35 +75,40 @@ export function WarDashboard() {
 
       if (historyRes.ok) {
         const histData = (await historyRes.json()) as HistoryBundle;
-        setHistory(histData);
+        if (!signal?.aborted) setHistory(histData);
       } else {
         setHistory(null);
       }
 
       setSecondsToRefresh(REFRESH_INTERVAL_SEC);
     } catch (err) {
+      if (err instanceof DOMException && err.name === "AbortError") return;
+      if (signal?.aborted) return;
       setErrorMsg(err instanceof Error ? err.message : "Failed to load Atlas war telemetry.");
     } finally {
-      setLoading(false);
+      if (!signal?.aborted) setLoading(false);
     }
   }, []);
 
   useEffect(() => {
-    void loadData(league);
+    const controller = new AbortController();
+    void loadData(league, controller.signal);
+    return () => controller.abort();
   }, [league, loadData]);
 
   useEffect(() => {
     const timer = setInterval(() => {
-      setSecondsToRefresh((prev) => {
-        if (prev <= 1) {
-          void loadData(league);
-          return REFRESH_INTERVAL_SEC;
-        }
-        return prev - 1;
-      });
+      setSecondsToRefresh((prev) => (prev > 0 ? prev - 1 : 0));
     }, 1000);
     return () => clearInterval(timer);
-  }, [league, loadData]);
+  }, []);
+
+  useEffect(() => {
+    if (secondsToRefresh !== 0) return;
+    const controller = new AbortController();
+    void loadData(league, controller.signal);
+    return () => controller.abort();
+  }, [secondsToRefresh, league, loadData]);
 
   const castles = useMemo(() => snapshot?.castles ?? [], [snapshot]);
   const frontline = useMemo(() => getFrontlineIndices(castles), [castles]);
@@ -315,7 +324,7 @@ export function WarDashboard() {
                 isFrontline={selectedCastle ? frontline.has(selectedCastle.index) : false}
                 isChokepoint={selectedCastle ? chokepointSet.has(selectedCastle.index) : false}
                 captureCount={
-                  selectedCastle ? (history?.stats.heatmap[String(selectedCastle.index)] ?? 0) : 0
+                  selectedCastle ? (history?.stats?.heatmap?.[String(selectedCastle.index)] ?? 0) : 0
                 }
                 onSelectCastle={handleSelectCastle}
               />

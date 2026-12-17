@@ -62,6 +62,13 @@ function clamp(value: number, min: number, max: number): number {
   return Math.min(max, Math.max(min, value));
 }
 
+function parseStrictFiniteNumber(raw: unknown): number | null {
+  if (raw === null || raw === undefined || typeof raw === "boolean") return null;
+  if (typeof raw === "string" && raw.trim() === "") return null;
+  const n = Number(raw);
+  return Number.isFinite(n) ? n : null;
+}
+
 interface RawCastleRecord {
   index?: unknown;
   block_x?: unknown;
@@ -92,24 +99,37 @@ export function parseRawCastlesPayload(raw: unknown, league: LeagueDef): WarSnap
       : fetchedAt;
 
   const castles: Castle[] = [];
+  const seenIndices = new Set<number>();
+
   for (const entry of record.data as RawCastleRecord[]) {
     if (!entry || typeof entry !== "object") continue;
-    const index = Number(entry.index);
-    const blockX = Number(entry.block_x);
-    const blockY = Number(entry.block_y);
-    if (!Number.isFinite(index) || !Number.isFinite(blockX) || !Number.isFinite(blockY)) {
+    const index = parseStrictFiniteNumber(entry.index);
+    const blockX = parseStrictFiniteNumber(entry.block_x);
+    const blockY = parseStrictFiniteNumber(entry.block_y);
+    if (
+      index === null ||
+      !Number.isInteger(index) ||
+      index < 0 ||
+      blockX === null ||
+      blockY === null ||
+      seenIndices.has(index)
+    ) {
       continue;
     }
+    seenIndices.add(index);
 
     const adjacentIndices = Array.isArray(entry.adjacent_castle_indices)
       ? Array.from(
           new Set(
             entry.adjacent_castle_indices
-              .map((v) => Number(v))
-              .filter((n) => Number.isInteger(n) && n >= 0 && n !== index)
+              .map((v) => parseStrictFiniteNumber(v))
+              .filter((n): n is number => n !== null && Number.isInteger(n) && n >= 0 && n !== index)
           )
         )
       : [];
+
+    const rawCmd = parseStrictFiniteNumber(entry.commanders);
+    const rawStr = parseStrictFiniteNumber(entry.relative_strength);
 
     castles.push({
       index,
@@ -120,8 +140,8 @@ export function parseRawCastlesPayload(raw: unknown, league: LeagueDef): WarSnap
       faction: normalizeFaction(entry.faction),
       account:
         typeof entry.account === "string" && entry.account.trim() ? entry.account.trim() : "Unclaimed",
-      relativeStrength: clamp(Number(entry.relative_strength ?? 0), 0, 1),
-      commanders: Math.max(0, Math.floor(Number(entry.commanders ?? 0) || 0)),
+      relativeStrength: clamp(rawStr ?? 0, 0, 1),
+      commanders: rawCmd !== null ? Math.max(0, Math.floor(rawCmd)) : 0,
       adjacentIndices,
       flags: normalizeFlags(entry.flags),
     });

@@ -37,7 +37,6 @@ export function diffSnapshots(prev: WarSnapshot | null, next: WarSnapshot): WarE
 
   for (const curr of next.castles) {
     const old = prevByIndex.get(curr.index);
-    if (!old) continue;
 
     const base = {
       timestamp: next.lastUpdate,
@@ -50,6 +49,29 @@ export function diffSnapshots(prev: WarSnapshot | null, next: WarSnapshot): WarE
       relativeStrength: curr.relativeStrength,
       commanders: curr.commanders,
     };
+
+    if (!old) {
+      events.push({
+        ...base,
+        id: `${next.league}:${curr.index}:capture:${next.lastUpdate}`,
+        type: "capture",
+      });
+      if (curr.flags.bloodMoon) {
+        events.push({
+          ...base,
+          id: `${next.league}:${curr.index}:blood_moon_start:${next.lastUpdate}`,
+          type: "blood_moon_start",
+        });
+      }
+      if (curr.flags.underAttack) {
+        events.push({
+          ...base,
+          id: `${next.league}:${curr.index}:under_attack_start:${next.lastUpdate}`,
+          type: "under_attack_start",
+        });
+      }
+      continue;
+    }
 
     const capturedChanged =
       old.faction !== curr.faction ||
@@ -185,9 +207,11 @@ export function updateHistoryState(
   for (const ev of newEvents) {
     if (ev.type === "capture") {
       const idxKey = String(ev.castleIndex);
-      heatmap[idxKey] = (heatmap[idxKey] ?? 0) + 1;
+      const prevHeat = Object.hasOwn(heatmap, idxKey) ? heatmap[idxKey] : 0;
+      heatmap[idxKey] = prevHeat + 1;
       if (ev.account && ev.account !== "Unclaimed") {
-        topConquerors[ev.account] = (topConquerors[ev.account] ?? 0) + 1;
+        const prevCount = Object.hasOwn(topConquerors, ev.account) ? topConquerors[ev.account] : 0;
+        topConquerors[ev.account] = prevCount + 1;
       }
       totalCapturesRecorded += 1;
     }

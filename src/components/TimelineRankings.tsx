@@ -55,16 +55,16 @@ export function TimelineRankings({ castles, history, onFocusCastle }: TimelineRa
     if (!playing || frames.length <= 1) return;
     const ms = speed === 1 ? 850 : speed === 4 ? 260 : 110;
     const timer = setInterval(() => {
-      setFrameIndex((prev) => {
-        if (prev + 1 >= frames.length) {
-          setPlaying(false);
-          return prev;
-        }
-        return prev + 1;
-      });
+      setFrameIndex((prev) => Math.min(prev + 1, frames.length - 1));
     }, ms);
     return () => clearInterval(timer);
   }, [playing, speed, frames.length]);
+
+  useEffect(() => {
+    if (playing && frames.length > 0 && clampedFrameIndex >= frames.length - 1) {
+      setPlaying(false);
+    }
+  }, [playing, clampedFrameIndex, frames.length]);
 
   const replayCastles = useMemo(() => {
     if (frames.length === 0) return castles;

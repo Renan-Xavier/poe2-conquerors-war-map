@@ -177,4 +177,30 @@ describe("diff and timelapse engine", () => {
     expect(updated.stats.topConquerors["Conqueror#7"]).toBe(1);
     expect(updated.stats.totalCapturesRecorded).toBe(1);
   });
+
+  it("emits capture and active flag events for newly discovered castles and avoids prototype pollution", () => {
+    const prev = makeSnap("2026-12-17T03:00:00Z", [makeCastle(0, { faction: "Ezomyte" })]);
+    const next = makeSnap("2026-12-17T03:05:00Z", [
+      makeCastle(0, { faction: "Ezomyte" }),
+      makeCastle(12, {
+        faction: "Karui",
+        account: "toString",
+        flags: { bloodMoon: true, underAttack: false, rawKeys: ["blood_moon"] },
+      }),
+    ]);
+
+    const events = diffSnapshots(prev, next);
+    expect(events.map((e) => e.type).sort()).toEqual(["blood_moon_start", "capture"]);
+    const cap = events.find((e) => e.type === "capture")!;
+    expect(cap.previousFaction).toBeUndefined();
+    expect(cap.previousAccount).toBeUndefined();
+
+    const updated = updateHistoryState(
+      { events: [], timelapse: [], stats: createEmptyStats() },
+      prev,
+      next
+    );
+    expect(updated.stats.topConquerors["toString"]).toBe(1);
+    expect(updated.stats.heatmap["12"]).toBe(1);
+  });
 });

@@ -80,10 +80,10 @@ async function main() {
   const webhookUrl = process.env.DISCORD_WEBHOOK_URL?.trim() ?? "";
   if (webhookUrl && allNewEvents.length > 0) {
     const rawLeagues = parseCsvEnv("DISCORD_LEAGUES");
-    const leagues: LeagueSlug[] =
-      rawLeagues.length > 0
-        ? rawLeagues.map((s) => resolveLeague(s)?.slug).filter((s): s is LeagueSlug => Boolean(s))
-        : ["conquerors"];
+    const parsedLeagues = rawLeagues
+      .map((s) => resolveLeague(s)?.slug)
+      .filter((s): s is LeagueSlug => Boolean(s));
+    const leagues: LeagueSlug[] = parsedLeagues.length > 0 ? parsedLeagues : ["conquerors"];
 
     const rawEvents = parseCsvEnv("DISCORD_EVENTS");
     const eventTypes: WarEventType[] =
@@ -92,14 +92,18 @@ async function main() {
         : ["blood_moon_start", "under_attack_start", "capture"];
 
     const watchAccounts = parseCsvEnv("DISCORD_WATCH_ACCOUNTS");
-    const res = await sendDiscordAlerts(allNewEvents, {
-      webhookUrl,
-      leagues,
-      eventTypes,
-      watchAccounts,
-      publicAppUrl: process.env.PUBLIC_APP_URL,
-    });
-    console.log(`[discord] Sent ${res.sentEvents} alerts in ${res.sentBatches} batches.`);
+    try {
+      const res = await sendDiscordAlerts(allNewEvents, {
+        webhookUrl,
+        leagues,
+        eventTypes,
+        watchAccounts,
+        publicAppUrl: process.env.PUBLIC_APP_URL,
+      });
+      console.log(`[discord] Sent ${res.sentEvents} alerts in ${res.sentBatches} batches.`);
+    } catch (err) {
+      console.error("[discord] Failed to dispatch webhook alerts (snapshots preserved):", err);
+    }
   }
 
   console.log(`Collection complete. Changed=${anyChanged}`);

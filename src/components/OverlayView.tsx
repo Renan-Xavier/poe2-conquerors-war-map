@@ -102,21 +102,30 @@ export function OverlayView({ config, previewMode = false }: OverlayViewProps) {
     };
   }, [previewMode]);
 
-  const load = useCallback(async () => {
-    try {
-      const res = await fetch(`/api/castles?league=${encodeURIComponent(config.league)}`);
-      if (!res.ok) return;
-      const json = (await res.json()) as CastlesPayload;
-      setData(json);
-    } catch {
-      // Retain last known HUD frame silently inside OBS
-    }
-  }, [config.league]);
+  const load = useCallback(
+    async (signal?: AbortSignal) => {
+      try {
+        const res = await fetch(`/api/castles?league=${encodeURIComponent(config.league)}`, {
+          signal,
+        });
+        if (!res.ok || signal?.aborted) return;
+        const json = (await res.json()) as CastlesPayload;
+        if (!signal?.aborted) setData(json);
+      } catch {
+        // Retain last known HUD frame silently inside OBS
+      }
+    },
+    [config.league]
+  );
 
   useEffect(() => {
-    void load();
-    const timer = setInterval(() => void load(), 300_000);
-    return () => clearInterval(timer);
+    const controller = new AbortController();
+    void load(controller.signal);
+    const timer = setInterval(() => void load(controller.signal), 300_000);
+    return () => {
+      controller.abort();
+      clearInterval(timer);
+    };
   }, [load]);
 
   const castles = useMemo(() => data?.snapshot.castles ?? [], [data]);
