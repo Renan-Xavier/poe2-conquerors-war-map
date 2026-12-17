@@ -54,8 +54,8 @@ export function WarHeader({
               )}
             </div>
             <h1 className="font-display mt-1.5 text-2xl font-bold tracking-wide text-[#f2e7d0] sm:text-3xl">
-              Conquerors of Wraeclast
-              <span className="ml-2 text-base font-medium tracking-widest text-[#c89b3c] sm:text-lg">
+              Conquerors of Wraeclast{" "}
+              <span className="whitespace-nowrap text-base font-medium tracking-widest text-[#c89b3c] sm:text-lg">
                 WAR MAP
               </span>
             </h1>

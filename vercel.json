@@ -5,7 +5,7 @@
     {
       "source": "/overlay",
       "headers": [
-        { "key": "X-Frame-Options", "value": "ALLOWALL" },
+        { "key": "Content-Security-Policy", "value": "frame-ancestors *" },
         { "key": "Cache-Control", "value": "public, max-age=60" }
       ]
     }
