@@ -2,7 +2,10 @@
 
 ![Conquerors of Wraeclast Banner](public/images/hero-banner.jpg)
 
-A zero-cost, open-source community web app, **OBS/Twitch Browser Source Overlay**, **GitHub Actions 5-minute historical collector**, and **Discord Webhook alert engine** for the official *Path of Exile 2: Conquerors of Wraeclast* Endgame Castles API.
+A zero-cost, open-source community web app, **interactive 2D & 3D Atlas War Map**, **OBS/Twitch Browser Source Overlay**, **GitHub Actions 5-minute historical collector**, and **Discord Webhook alert engine** for the official *Path of Exile 2: Conquerors of Wraeclast* Endgame Castles API.
+
+**Live Production App:** https://poe2-conquerors-war-map.vercel.app  
+**OBS Overlay Builder:** https://poe2-conquerors-war-map.vercel.app/overlay/setup
 
 Supports all four official leagues out of the box:
 - **Conquerors of Wraeclast** (`conquerors`)
@@ -14,7 +17,7 @@ Supports all four official leagues out of the box:
 
 ## Features
 
-- **Live Interactive Atlas War Map:** Pan & zoom SVG graph built from `(block_x, block_y)` coordinates and `adjacent_castle_indices`, highlighting contested frontlines, **Blood Moon**, and **Under Attack** sieges across four visual layers (*Factions*, *Strength*, *Commanders*, *Contested Heatmap*).
+- **Live Interactive 2D & 3D Atlas War Map:** Switch instantly between a fast **2D SVG War Map** and a lazy-loaded **Three.js 3D Atlas** with procedural faction biomes (Ezomyte pine highlands & snowy peaks, Maraketh desert dunes, Karui coastal islands & water), distinct 3D fortresses with flickering fire braziers, golden dashed terrain-following trails, fullscreen mode, and four telemetry layers (*Factions*, *Strength*, *Commanders*, *Contested Heatmap*).
 - **Tactical Graph Radar:** Client-side graph analysis for **Ezomyte**, **Maraketh**, and **Karui** — ranks **Priority Soft Targets**, **Vulnerable Defenses**, and **Strategic Chokepoints** (Tarjan articulation points + Brandes betweenness centrality).
 - **Historical Timelapse & Rankings:** GitHub Actions polls the GGG API every 5 minutes and stores compact diffs, timelapse frames, and capture heatmaps in a dedicated orphan `data` branch — zero external database required.
 - **OBS / Twitch Stream Overlay (`/overlay` & `/overlay/setup`):** Transparent Browser Source HUD with 3 layouts (`compact-bar`, `mini-map`, `full-hud`), faction highlight, and personal streamer/guild account tracking.
@@ -35,7 +38,7 @@ Open **`/overlay/setup`** on your deployed site to customize your HUD with a liv
 ### Query Parameters
 
 ```text
-https://your-site.vercel.app/overlay?league=conquerors&layout=full-hud&faction=Ezomyte&account=YourName%231234&opacity=0.92&scale=1
+https://poe2-conquerors-war-map.vercel.app/overlay?league=conquerors&layout=full-hud&faction=Ezomyte&account=YourName%231234&opacity=0.92&scale=1
 ```
 
 - `league`: `conquerors` | `ssf` | `hc` | `hc-ssf`
