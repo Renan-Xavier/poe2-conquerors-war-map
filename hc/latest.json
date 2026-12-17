@@ -1,0 +1,579 @@
+{
+  "league": "hc",
+  "leagueApiName": "HC Conquerors of Wraeclast",
+  "lastUpdate": "2026-12-17T03:42:59Z",
+  "fetchedAt": "2026-12-17T03:49:49.358Z",
+  "castles": [
+    {
+      "index": 0,
+      "blockX": 8,
+      "blockY": 10,
+      "captured": "2026-12-16T21:10:56Z",
+      "faction": "Karui",
+      "account": "PinkApple#1905",
+      "relativeStrength": 1,
+      "commanders": 0,
+      "adjacentIndices": [
+        80,
+        91,
+        25,
+        76,
+        40
+      ],
+      "flags": {
+        "bloodMoon": false,
+        "underAttack": false,
+        "rawKeys": []
+      }
+    },
+    {
+      "index": 1,
+      "blockX": 10,
+      "blockY": 0,
+      "captured": "2026-12-15T12:25:51Z",
+      "faction": "Karui",
+      "account": "PinkApple#1905",
+      "relativeStrength": 1,
+      "commanders": 0,
+      "adjacentIndices": [
+        57,
+        63,
+        5,
+        27
+      ],
+      "flags": {
+        "bloodMoon": false,
+        "underAttack": false,
+        "rawKeys": []
+      }
+    },
+    {
+      "index": 5,
+      "blockX": 8,
+      "blockY": 1,
+      "captured": "2026-12-15T11:56:09Z",
+      "faction": "Karui",
+      "account": "PinkApple#1905",
+      "relativeStrength": 0.863049,
+      "commanders": 1,
+      "adjacentIndices": [
+        63,
+        32,
+        57,
+        1,
+        73,
+        82,
+        70
+      ],
+      "flags": {
+        "bloodMoon": false,
+        "underAttack": false,
+        "rawKeys": []
+      }
+    },
+    {
+      "index": 6,
+      "blockX": 5,
+      "blockY": 4,
+      "captured": "2026-12-14T23:26:20Z",
+      "faction": "Ezomyte",
+      "account": "Phoenixvini#7395",
+      "relativeStrength": 0.935054,
+      "commanders": 1,
+      "adjacentIndices": [
+        70,
+        32,
+        34
+      ],
+      "flags": {
+        "bloodMoon": false,
+        "underAttack": false,
+        "rawKeys": []
+      }
+    },
+    {
+      "index": 10,
+      "blockX": -4,
+      "blockY": 11,
+      "captured": "2026-12-15T20:39:40Z",
+      "faction": "Karui",
+      "account": "roxTITAN#1798",
+      "relativeStrength": 1,
+      "commanders": 0,
+      "adjacentIndices": [
+        77,
+        43,
+        53,
+        98,
+        87,
+        2,
+        44
+      ],
+      "flags": {
+        "bloodMoon": false,
+        "underAttack": false,
+        "rawKeys": []
+      }
+    },
+    {
+      "index": 12,
+      "blockX": -5,
+      "blockY": 2,
+      "captured": "2026-12-16T12:26:36Z",
+      "faction": "Ezomyte",
+      "account": "HardlineTM#7472",
+      "relativeStrength": 1,
+      "commanders": 4,
+      "adjacentIndices": [],
+      "flags": {
+        "bloodMoon": false,
+        "underAttack": false,
+        "rawKeys": []
+      }
+    },
+    {
+      "index": 25,
+      "blockX": 9,
+      "blockY": 8,
+      "captured": "2026-12-16T19:42:58Z",
+      "faction": "Karui",
+      "account": "PinkApple#1905",
+      "relativeStrength": 1,
+      "commanders": 0,
+      "adjacentIndices": [
+        40,
+        56,
+        0,
+        91,
+        80,
+        76,
+        34
+      ],
+      "flags": {
+        "bloodMoon": false,
+        "underAttack": false,
+        "rawKeys": []
+      }
+    },
+    {
+      "index": 27,
+      "blockX": 12,
+      "blockY": 2,
+      "captured": "2026-12-15T22:18:22Z",
+      "faction": "Karui",
+      "account": "PinkApple#1905",
+      "relativeStrength": 1,
+      "commanders": 0,
+      "adjacentIndices": [
+        46,
+        62,
+        57,
+        1
+      ],
+      "flags": {
+        "bloodMoon": false,
+        "underAttack": false,
+        "rawKeys": []
+      }
+    },
+    {
+      "index": 29,
+      "blockX": -10,
+      "blockY": 4,
+      "captured": "2026-12-16T14:03:51Z",
+      "faction": "Karui",
+      "account": "Zulfey#0260",
+      "relativeStrength": 0.937053,
+      "commanders": 1,
+      "adjacentIndices": [
+        20,
+        97
+      ],
+      "flags": {
+        "bloodMoon": false,
+        "underAttack": false,
+        "rawKeys": []
+      }
+    },
+    {
+      "index": 31,
+      "blockX": 17,
+      "blockY": 0,
+      "captured": "2026-12-15T21:37:18Z",
+      "faction": "Karui",
+      "account": "PinkApple#1905",
+      "relativeStrength": 1,
+      "commanders": 0,
+      "adjacentIndices": [
+        38
+      ],
+      "flags": {
+        "bloodMoon": false,
+        "underAttack": false,
+        "rawKeys": []
+      }
+    },
+    {
+      "index": 32,
+      "blockX": 7,
+      "blockY": 2,
+      "captured": "2026-12-16T00:02:44Z",
+      "faction": "Ezomyte",
+      "account": "Mragrav#7220",
+      "relativeStrength": 0.031521,
+      "commanders": 0,
+      "adjacentIndices": [
+        5,
+        70,
+        82,
+        63,
+        73,
+        6,
+        57
+      ],
+      "flags": {
+        "bloodMoon": false,
+        "underAttack": false,
+        "rawKeys": []
+      }
+    },
+    {
+      "index": 34,
+      "blockX": 6,
+      "blockY": 7,
+      "captured": "2026-12-16T14:28:26Z",
+      "faction": "Karui",
+      "account": "rdqq1#6302",
+      "relativeStrength": 0.922376,
+      "commanders": 1,
+      "adjacentIndices": [
+        91,
+        6,
+        80,
+        70,
+        56,
+        25
+      ],
+      "flags": {
+        "bloodMoon": false,
+        "underAttack": false,
+        "rawKeys": []
+      }
+    },
+    {
+      "index": 46,
+      "blockX": 12,
+      "blockY": 4,
+      "captured": "2026-12-15T17:48:27Z",
+      "faction": "Karui",
+      "account": "PinkApple#1905",
+      "relativeStrength": 1,
+      "commanders": 0,
+      "adjacentIndices": [
+        62,
+        27
+      ],
+      "flags": {
+        "bloodMoon": false,
+        "underAttack": false,
+        "rawKeys": []
+      }
+    },
+    {
+      "index": 48,
+      "blockX": -2,
+      "blockY": 7,
+      "captured": "2026-12-15T13:16:38Z",
+      "faction": "Karui",
+      "account": "roxTITAN#1798",
+      "relativeStrength": 1,
+      "commanders": 0,
+      "adjacentIndices": [
+        69,
+        93,
+        77,
+        79
+      ],
+      "flags": {
+        "bloodMoon": false,
+        "underAttack": false,
+        "rawKeys": []
+      }
+    },
+    {
+      "index": 53,
+      "blockX": -6,
+      "blockY": 12,
+      "captured": "2026-12-16T05:43:17Z",
+      "faction": "Karui",
+      "account": "roxTITAN#1798",
+      "relativeStrength": 1,
+      "commanders": 0,
+      "adjacentIndices": [
+        43,
+        10,
+        44,
+        98,
+        36,
+        22,
+        89
+      ],
+      "flags": {
+        "bloodMoon": false,
+        "underAttack": false,
+        "rawKeys": []
+      }
+    },
+    {
+      "index": 57,
+      "blockX": 10,
+      "blockY": 2,
+      "captured": "2026-12-15T13:12:31Z",
+      "faction": "Karui",
+      "account": "PinkApple#1905",
+      "relativeStrength": 0.861646,
+      "commanders": 0,
+      "adjacentIndices": [
+        63,
+        1,
+        5,
+        27,
+        62,
+        82,
+        32
+      ],
+      "flags": {
+        "bloodMoon": false,
+        "underAttack": false,
+        "rawKeys": []
+      }
+    },
+    {
+      "index": 59,
+      "blockX": -8,
+      "blockY": 0,
+      "captured": "2026-12-16T21:52:33Z",
+      "faction": "Ezomyte",
+      "account": "Naxan#8017",
+      "relativeStrength": 1,
+      "commanders": 1,
+      "adjacentIndices": [],
+      "flags": {
+        "bloodMoon": false,
+        "underAttack": false,
+        "rawKeys": []
+      }
+    },
+    {
+      "index": 60,
+      "blockX": -6,
+      "blockY": 7,
+      "captured": "2026-12-16T07:48:13Z",
+      "faction": "Ezomyte",
+      "account": "HardlineTM#7472",
+      "relativeStrength": 0.938907,
+      "commanders": 0,
+      "adjacentIndices": [
+        93,
+        97,
+        98
+      ],
+      "flags": {
+        "bloodMoon": false,
+        "underAttack": false,
+        "rawKeys": []
+      }
+    },
+    {
+      "index": 62,
+      "blockX": 11,
+      "blockY": 4,
+      "captured": "2026-12-16T19:01:37Z",
+      "faction": "Karui",
+      "account": "PinkApple#1905",
+      "relativeStrength": 1,
+      "commanders": 0,
+      "adjacentIndices": [
+        46,
+        27,
+        57,
+        63,
+        56,
+        82
+      ],
+      "flags": {
+        "bloodMoon": false,
+        "underAttack": false,
+        "rawKeys": []
+      }
+    },
+    {
+      "index": 63,
+      "blockX": 9,
+      "blockY": 2,
+      "captured": "2026-12-15T14:25:51Z",
+      "faction": "Karui",
+      "account": "PinkApple#1905",
+      "relativeStrength": 0.850235,
+      "commanders": 0,
+      "adjacentIndices": [
+        57,
+        5,
+        1,
+        32,
+        82,
+        62,
+        70
+      ],
+      "flags": {
+        "bloodMoon": false,
+        "underAttack": false,
+        "rawKeys": []
+      }
+    },
+    {
+      "index": 70,
+      "blockX": 7,
+      "blockY": 4,
+      "captured": "2026-12-17T02:34:31Z",
+      "faction": "Ezomyte",
+      "account": "nexusdao2#3904",
+      "relativeStrength": 0.971472,
+      "commanders": 0,
+      "adjacentIndices": [
+        82,
+        32,
+        6,
+        56,
+        63,
+        5,
+        34
+      ],
+      "flags": {
+        "bloodMoon": false,
+        "underAttack": false,
+        "rawKeys": []
+      }
+    },
+    {
+      "index": 73,
+      "blockX": 6,
+      "blockY": 0,
+      "captured": "2026-12-15T00:54:18Z",
+      "faction": "Karui",
+      "account": "oilsongoil#6741",
+      "relativeStrength": 0.87575,
+      "commanders": 2,
+      "adjacentIndices": [
+        5,
+        32
+      ],
+      "flags": {
+        "bloodMoon": false,
+        "underAttack": false,
+        "rawKeys": []
+      }
+    },
+    {
+      "index": 77,
+      "blockX": -3,
+      "blockY": 9,
+      "captured": "2026-12-15T17:55:21Z",
+      "faction": "Karui",
+      "account": "roxTITAN#1798",
+      "relativeStrength": 1,
+      "commanders": 0,
+      "adjacentIndices": [
+        69,
+        10,
+        48,
+        2,
+        98
+      ],
+      "flags": {
+        "bloodMoon": false,
+        "underAttack": false,
+        "rawKeys": []
+      }
+    },
+    {
+      "index": 79,
+      "blockX": 1,
+      "blockY": 6,
+      "captured": "2026-12-14T19:33:14Z",
+      "faction": "Karui",
+      "account": "everseen#0826",
+      "relativeStrength": 1,
+      "commanders": 2,
+      "adjacentIndices": [
+        48
+      ],
+      "flags": {
+        "bloodMoon": false,
+        "underAttack": false,
+        "rawKeys": []
+      }
+    },
+    {
+      "index": 80,
+      "blockX": 7,
+      "blockY": 10,
+      "captured": "2026-12-16T22:11:55Z",
+      "faction": "Karui",
+      "account": "PinkApple#1905",
+      "relativeStrength": 1,
+      "commanders": 0,
+      "adjacentIndices": [
+        0,
+        91,
+        25,
+        34
+      ],
+      "flags": {
+        "bloodMoon": false,
+        "underAttack": false,
+        "rawKeys": []
+      }
+    },
+    {
+      "index": 93,
+      "blockX": -4,
+      "blockY": 6,
+      "captured": "2026-12-16T15:16:40Z",
+      "faction": "Karui",
+      "account": "고려인#6688",
+      "relativeStrength": 0.817686,
+      "commanders": 1,
+      "adjacentIndices": [
+        60,
+        48,
+        97
+      ],
+      "flags": {
+        "bloodMoon": false,
+        "underAttack": false,
+        "rawKeys": []
+      }
+    },
+    {
+      "index": 97,
+      "blockX": -7,
+      "blockY": 5,
+      "captured": "2026-12-16T10:58:28Z",
+      "faction": "Ezomyte",
+      "account": "HardlineTM#7472",
+      "relativeStrength": 0.807353,
+      "commanders": 0,
+      "adjacentIndices": [
+        60,
+        93,
+        29
+      ],
+      "flags": {
+        "bloodMoon": false,
+        "underAttack": false,
+        "rawKeys": []
+      }
+    }
+  ]
+}

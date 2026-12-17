@@ -1,0 +1,210 @@
+{
+  "league": "hc-ssf",
+  "leagueApiName": "HC SSF Conquerors of Wraeclast",
+  "lastUpdate": "2026-12-17T03:39:46Z",
+  "fetchedAt": "2026-12-17T03:49:49.387Z",
+  "castles": [
+    {
+      "index": 1,
+      "blockX": -6,
+      "blockY": 7,
+      "captured": "2026-12-14T17:34:12Z",
+      "faction": "Maraketh",
+      "account": "soul1027#7002",
+      "relativeStrength": 0.843201,
+      "commanders": 0,
+      "adjacentIndices": [
+        65,
+        63,
+        5,
+        72,
+        69,
+        61,
+        22
+      ],
+      "flags": {
+        "bloodMoon": false,
+        "underAttack": false,
+        "rawKeys": []
+      }
+    },
+    {
+      "index": 33,
+      "blockX": -3,
+      "blockY": 12,
+      "captured": "2026-12-17T03:39:46Z",
+      "faction": "Karui",
+      "account": "cestarix#1846",
+      "relativeStrength": 1,
+      "commanders": 0,
+      "adjacentIndices": [
+        70,
+        19,
+        48,
+        43
+      ],
+      "flags": {
+        "bloodMoon": false,
+        "underAttack": false,
+        "rawKeys": []
+      }
+    },
+    {
+      "index": 34,
+      "blockX": 7,
+      "blockY": 2,
+      "captured": "2026-12-16T12:07:14Z",
+      "faction": "Ezomyte",
+      "account": "0Yemallis#2343",
+      "relativeStrength": 1,
+      "commanders": 1,
+      "adjacentIndices": [],
+      "flags": {
+        "bloodMoon": false,
+        "underAttack": false,
+        "rawKeys": []
+      }
+    },
+    {
+      "index": 48,
+      "blockX": -1,
+      "blockY": 11,
+      "captured": "2026-12-17T02:37:38Z",
+      "faction": "Karui",
+      "account": "Lymez#5507",
+      "relativeStrength": 1,
+      "commanders": 0,
+      "adjacentIndices": [
+        50,
+        33
+      ],
+      "flags": {
+        "bloodMoon": false,
+        "underAttack": false,
+        "rawKeys": []
+      }
+    },
+    {
+      "index": 50,
+      "blockX": 1,
+      "blockY": 11,
+      "captured": "2026-12-16T22:20:24Z",
+      "faction": "Karui",
+      "account": "Lymez#5507",
+      "relativeStrength": 1,
+      "commanders": 0,
+      "adjacentIndices": [
+        48,
+        18
+      ],
+      "flags": {
+        "bloodMoon": false,
+        "underAttack": false,
+        "rawKeys": []
+      }
+    },
+    {
+      "index": 58,
+      "blockX": -1,
+      "blockY": 7,
+      "captured": "2026-12-15T03:48:28Z",
+      "faction": "Karui",
+      "account": "Lymez#5507",
+      "relativeStrength": 1,
+      "commanders": 1,
+      "adjacentIndices": [
+        63,
+        5
+      ],
+      "flags": {
+        "bloodMoon": false,
+        "underAttack": false,
+        "rawKeys": []
+      }
+    },
+    {
+      "index": 63,
+      "blockX": -4,
+      "blockY": 7,
+      "captured": "2026-12-16T15:21:03Z",
+      "faction": "Karui",
+      "account": "cestarix#1846",
+      "relativeStrength": 0.943339,
+      "commanders": 1,
+      "adjacentIndices": [
+        5,
+        69,
+        65,
+        1,
+        58
+      ],
+      "flags": {
+        "bloodMoon": false,
+        "underAttack": false,
+        "rawKeys": []
+      }
+    },
+    {
+      "index": 65,
+      "blockX": -5,
+      "blockY": 9,
+      "captured": "2026-12-16T18:08:20Z",
+      "faction": "Karui",
+      "account": "cestarix#1846",
+      "relativeStrength": 0.95238,
+      "commanders": 0,
+      "adjacentIndices": [
+        5,
+        1,
+        63,
+        43
+      ],
+      "flags": {
+        "bloodMoon": false,
+        "underAttack": false,
+        "rawKeys": []
+      }
+    },
+    {
+      "index": 90,
+      "blockX": 3,
+      "blockY": 6,
+      "captured": "2026-12-16T17:47:46Z",
+      "faction": "Ezomyte",
+      "account": "Apxapa0#7967",
+      "relativeStrength": 1,
+      "commanders": 0,
+      "adjacentIndices": [
+        86,
+        35
+      ],
+      "flags": {
+        "bloodMoon": false,
+        "underAttack": false,
+        "rawKeys": []
+      }
+    },
+    {
+      "index": 98,
+      "blockX": -6,
+      "blockY": 3,
+      "captured": "2026-12-16T20:40:52Z",
+      "faction": "Maraketh",
+      "account": "736089#7721",
+      "relativeStrength": 1,
+      "commanders": 1,
+      "adjacentIndices": [
+        92,
+        72,
+        61,
+        69,
+        4
+      ],
+      "flags": {
+        "bloodMoon": false,
+        "underAttack": false,
+        "rawKeys": []
+      }
+    }
+  ]
+}

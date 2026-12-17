@@ -1,0 +1,937 @@
+{
+  "league": "ssf",
+  "leagueApiName": "SSF Conquerors of Wraeclast",
+  "lastUpdate": "2026-12-17T03:33:23Z",
+  "fetchedAt": "2026-12-17T03:49:49.327Z",
+  "castles": [
+    {
+      "index": 5,
+      "blockX": 6,
+      "blockY": 18,
+      "captured": "2026-12-16T15:18:36Z",
+      "faction": "Maraketh",
+      "account": "Sovex93#6528",
+      "relativeStrength": 0.722549,
+      "commanders": 0,
+      "adjacentIndices": [
+        61,
+        39,
+        48,
+        92
+      ],
+      "flags": {
+        "bloodMoon": false,
+        "underAttack": false,
+        "rawKeys": []
+      }
+    },
+    {
+      "index": 6,
+      "blockX": 15,
+      "blockY": 9,
+      "captured": "2026-12-15T06:38:44Z",
+      "faction": "Ezomyte",
+      "account": "LPBird#7915",
+      "relativeStrength": 0.944932,
+      "commanders": 0,
+      "adjacentIndices": [
+        4,
+        59,
+        29,
+        37,
+        14,
+        66,
+        63
+      ],
+      "flags": {
+        "bloodMoon": false,
+        "underAttack": false,
+        "rawKeys": []
+      }
+    },
+    {
+      "index": 7,
+      "blockX": -2,
+      "blockY": 10,
+      "captured": "2026-12-15T14:56:12Z",
+      "faction": "Ezomyte",
+      "account": "챠르딘#0614",
+      "relativeStrength": 0.816901,
+      "commanders": 1,
+      "adjacentIndices": [
+        30,
+        81,
+        86
+      ],
+      "flags": {
+        "bloodMoon": false,
+        "underAttack": false,
+        "rawKeys": []
+      }
+    },
+    {
+      "index": 13,
+      "blockX": -21,
+      "blockY": 1,
+      "captured": "2026-12-17T01:59:49Z",
+      "faction": "Ezomyte",
+      "account": "tom333#4063",
+      "relativeStrength": 1,
+      "commanders": 0,
+      "adjacentIndices": [
+        79,
+        75
+      ],
+      "flags": {
+        "bloodMoon": false,
+        "underAttack": false,
+        "rawKeys": []
+      }
+    },
+    {
+      "index": 16,
+      "blockX": -13,
+      "blockY": 3,
+      "captured": "2026-12-15T14:01:14Z",
+      "faction": "Ezomyte",
+      "account": "Freyalise25#3051",
+      "relativeStrength": 1,
+      "commanders": 0,
+      "adjacentIndices": [
+        10,
+        70,
+        83,
+        28
+      ],
+      "flags": {
+        "bloodMoon": false,
+        "underAttack": false,
+        "rawKeys": []
+      }
+    },
+    {
+      "index": 19,
+      "blockX": 8,
+      "blockY": 9,
+      "captured": "2026-12-15T19:34:34Z",
+      "faction": "Karui",
+      "account": "ImDoom#2534",
+      "relativeStrength": 0.520296,
+      "commanders": 0,
+      "adjacentIndices": [
+        34,
+        93,
+        38,
+        53
+      ],
+      "flags": {
+        "bloodMoon": false,
+        "underAttack": false,
+        "rawKeys": []
+      }
+    },
+    {
+      "index": 20,
+      "blockX": 2,
+      "blockY": 7,
+      "captured": "2026-12-14T18:25:34Z",
+      "faction": "Ezomyte",
+      "account": "Ryton#7338",
+      "relativeStrength": 0.746469,
+      "commanders": 8,
+      "adjacentIndices": [
+        54
+      ],
+      "flags": {
+        "bloodMoon": false,
+        "underAttack": false,
+        "rawKeys": []
+      }
+    },
+    {
+      "index": 21,
+      "blockX": 5,
+      "blockY": 12,
+      "captured": "2026-12-15T10:19:10Z",
+      "faction": "Maraketh",
+      "account": "Sovex93#6528",
+      "relativeStrength": 0.794171,
+      "commanders": 0,
+      "adjacentIndices": [
+        51,
+        87,
+        45,
+        22
+      ],
+      "flags": {
+        "bloodMoon": false,
+        "underAttack": false,
+        "rawKeys": []
+      }
+    },
+    {
+      "index": 22,
+      "blockX": 8,
+      "blockY": 13,
+      "captured": "2026-12-15T14:02:15Z",
+      "faction": "Maraketh",
+      "account": "Sovex93#6528",
+      "relativeStrength": 0.851604,
+      "commanders": 1,
+      "adjacentIndices": [
+        51,
+        87,
+        23,
+        34,
+        39,
+        21
+      ],
+      "flags": {
+        "bloodMoon": false,
+        "underAttack": false,
+        "rawKeys": []
+      }
+    },
+    {
+      "index": 27,
+      "blockX": 10,
+      "blockY": 4,
+      "captured": "2026-12-14T04:55:21Z",
+      "faction": "Ezomyte",
+      "account": "LPBird#7915",
+      "relativeStrength": 0.839081,
+      "commanders": 1,
+      "adjacentIndices": [
+        38,
+        68
+      ],
+      "flags": {
+        "bloodMoon": false,
+        "underAttack": false,
+        "rawKeys": []
+      }
+    },
+    {
+      "index": 28,
+      "blockX": -13,
+      "blockY": 0,
+      "captured": "2026-12-15T16:39:03Z",
+      "faction": "Ezomyte",
+      "account": "tom333#4063",
+      "relativeStrength": 1,
+      "commanders": 1,
+      "adjacentIndices": [
+        10,
+        16
+      ],
+      "flags": {
+        "bloodMoon": false,
+        "underAttack": false,
+        "rawKeys": []
+      }
+    },
+    {
+      "index": 29,
+      "blockX": 13,
+      "blockY": 7,
+      "captured": "2026-12-15T06:21:01Z",
+      "faction": "Ezomyte",
+      "account": "LPBird#7915",
+      "relativeStrength": 1,
+      "commanders": 0,
+      "adjacentIndices": [
+        68,
+        37,
+        14,
+        6,
+        93
+      ],
+      "flags": {
+        "bloodMoon": false,
+        "underAttack": false,
+        "rawKeys": []
+      }
+    },
+    {
+      "index": 30,
+      "blockX": -3,
+      "blockY": 11,
+      "captured": "2026-12-16T13:25:34Z",
+      "faction": "Ezomyte",
+      "account": "챠르딘#0614",
+      "relativeStrength": 1,
+      "commanders": 1,
+      "adjacentIndices": [
+        7,
+        81,
+        1
+      ],
+      "flags": {
+        "bloodMoon": false,
+        "underAttack": false,
+        "rawKeys": []
+      }
+    },
+    {
+      "index": 31,
+      "blockX": -8,
+      "blockY": 2,
+      "captured": "2026-12-14T22:28:25Z",
+      "faction": "Ezomyte",
+      "account": "Freyalise25#3051",
+      "relativeStrength": 1,
+      "commanders": 4,
+      "adjacentIndices": [
+        74,
+        46
+      ],
+      "flags": {
+        "bloodMoon": false,
+        "underAttack": false,
+        "rawKeys": []
+      }
+    },
+    {
+      "index": 34,
+      "blockX": 8,
+      "blockY": 10,
+      "captured": "2026-12-15T21:52:38Z",
+      "faction": "Karui",
+      "account": "ImDoom#2534",
+      "relativeStrength": 0.555368,
+      "commanders": 1,
+      "adjacentIndices": [
+        19,
+        22,
+        93,
+        51,
+        80
+      ],
+      "flags": {
+        "bloodMoon": false,
+        "underAttack": false,
+        "rawKeys": []
+      }
+    },
+    {
+      "index": 38,
+      "blockX": 8,
+      "blockY": 6,
+      "captured": "2026-12-15T18:39:05Z",
+      "faction": "Maraketh",
+      "account": "RealWhimsy#7604",
+      "relativeStrength": 0.186622,
+      "commanders": 0,
+      "adjacentIndices": [
+        71,
+        27,
+        19,
+        68
+      ],
+      "flags": {
+        "bloodMoon": false,
+        "underAttack": false,
+        "rawKeys": []
+      }
+    },
+    {
+      "index": 39,
+      "blockX": 6,
+      "blockY": 16,
+      "captured": "2026-12-16T05:48:14Z",
+      "faction": "Maraketh",
+      "account": "Sovex93#6528",
+      "relativeStrength": 0.673712,
+      "commanders": 0,
+      "adjacentIndices": [
+        5,
+        87,
+        48,
+        51,
+        22,
+        61
+      ],
+      "flags": {
+        "bloodMoon": false,
+        "underAttack": false,
+        "rawKeys": []
+      }
+    },
+    {
+      "index": 45,
+      "blockX": 3,
+      "blockY": 14,
+      "captured": "2026-12-15T08:40:18Z",
+      "faction": "Karui",
+      "account": "Chrol#8869",
+      "relativeStrength": 0.812134,
+      "commanders": 1,
+      "adjacentIndices": [
+        21,
+        41,
+        48
+      ],
+      "flags": {
+        "bloodMoon": false,
+        "underAttack": false,
+        "rawKeys": []
+      }
+    },
+    {
+      "index": 46,
+      "blockX": -8,
+      "blockY": 4,
+      "captured": "2026-12-14T22:41:28Z",
+      "faction": "Ezomyte",
+      "account": "Entallia#6785",
+      "relativeStrength": 1,
+      "commanders": 1,
+      "adjacentIndices": [
+        77,
+        84,
+        31
+      ],
+      "flags": {
+        "bloodMoon": false,
+        "underAttack": false,
+        "rawKeys": []
+      }
+    },
+    {
+      "index": 48,
+      "blockX": 4,
+      "blockY": 17,
+      "captured": "2026-12-15T13:15:51Z",
+      "faction": "Karui",
+      "account": "Chrol#8869",
+      "relativeStrength": 0.768774,
+      "commanders": 0,
+      "adjacentIndices": [
+        61,
+        5,
+        39,
+        95,
+        45
+      ],
+      "flags": {
+        "bloodMoon": false,
+        "underAttack": false,
+        "rawKeys": []
+      }
+    },
+    {
+      "index": 50,
+      "blockX": -3,
+      "blockY": 6,
+      "captured": "2026-12-13T14:33:09Z",
+      "faction": "Karui",
+      "account": "Bailog#5918",
+      "relativeStrength": 1,
+      "commanders": 3,
+      "adjacentIndices": [
+        97,
+        86
+      ],
+      "flags": {
+        "bloodMoon": false,
+        "underAttack": false,
+        "rawKeys": []
+      }
+    },
+    {
+      "index": 51,
+      "blockX": 7,
+      "blockY": 13,
+      "captured": "2026-12-15T17:43:08Z",
+      "faction": "Maraketh",
+      "account": "Sovex93#6528",
+      "relativeStrength": 0.853113,
+      "commanders": 0,
+      "adjacentIndices": [
+        87,
+        22,
+        21,
+        39,
+        34
+      ],
+      "flags": {
+        "bloodMoon": false,
+        "underAttack": false,
+        "rawKeys": []
+      }
+    },
+    {
+      "index": 53,
+      "blockX": 5,
+      "blockY": 8,
+      "captured": "2026-12-15T05:09:36Z",
+      "faction": "Maraketh",
+      "account": "chanted#3990",
+      "relativeStrength": 0.840099,
+      "commanders": 0,
+      "adjacentIndices": [
+        54,
+        19
+      ],
+      "flags": {
+        "bloodMoon": false,
+        "underAttack": false,
+        "rawKeys": []
+      }
+    },
+    {
+      "index": 54,
+      "blockX": 4,
+      "blockY": 6,
+      "captured": "2026-12-13T15:08:15Z",
+      "faction": "Maraketh",
+      "account": "nemausus#3459",
+      "relativeStrength": 0.718037,
+      "commanders": 3,
+      "adjacentIndices": [
+        53,
+        71,
+        20
+      ],
+      "flags": {
+        "bloodMoon": false,
+        "underAttack": false,
+        "rawKeys": []
+      }
+    },
+    {
+      "index": 58,
+      "blockX": 7,
+      "blockY": 2,
+      "captured": "2026-12-13T20:54:59Z",
+      "faction": "Maraketh",
+      "account": "nemausus#3459",
+      "relativeStrength": 1,
+      "commanders": 0,
+      "adjacentIndices": [
+        67,
+        71
+      ],
+      "flags": {
+        "bloodMoon": false,
+        "underAttack": false,
+        "rawKeys": []
+      }
+    },
+    {
+      "index": 61,
+      "blockX": 5,
+      "blockY": 19,
+      "captured": "2026-12-15T15:14:33Z",
+      "faction": "Karui",
+      "account": "Chrol#8869",
+      "relativeStrength": 0.768774,
+      "commanders": 0,
+      "adjacentIndices": [
+        5,
+        48,
+        92,
+        94,
+        39
+      ],
+      "flags": {
+        "bloodMoon": false,
+        "underAttack": false,
+        "rawKeys": []
+      }
+    },
+    {
+      "index": 66,
+      "blockX": 12,
+      "blockY": 10,
+      "captured": "2026-12-16T16:32:34Z",
+      "faction": "Karui",
+      "account": "ImDoom#2534",
+      "relativeStrength": 0.944932,
+      "commanders": 0,
+      "adjacentIndices": [
+        80,
+        37,
+        93,
+        63,
+        6,
+        23,
+        59
+      ],
+      "flags": {
+        "bloodMoon": false,
+        "underAttack": false,
+        "rawKeys": []
+      }
+    },
+    {
+      "index": 67,
+      "blockX": 7,
+      "blockY": 1,
+      "captured": "2026-12-14T10:41:18Z",
+      "faction": "Maraketh",
+      "account": "nemausus#3459",
+      "relativeStrength": 1,
+      "commanders": 0,
+      "adjacentIndices": [
+        58
+      ],
+      "flags": {
+        "bloodMoon": false,
+        "underAttack": false,
+        "rawKeys": []
+      }
+    },
+    {
+      "index": 68,
+      "blockX": 11,
+      "blockY": 7,
+      "captured": "2026-12-14T15:44:31Z",
+      "faction": "Ezomyte",
+      "account": "LPBird#7915",
+      "relativeStrength": 0.849357,
+      "commanders": 0,
+      "adjacentIndices": [
+        29,
+        37,
+        93,
+        27,
+        38
+      ],
+      "flags": {
+        "bloodMoon": false,
+        "underAttack": false,
+        "rawKeys": []
+      }
+    },
+    {
+      "index": 69,
+      "blockX": -10,
+      "blockY": 9,
+      "captured": "2026-12-15T04:30:12Z",
+      "faction": "Ezomyte",
+      "account": "Entallia#6785",
+      "relativeStrength": 1,
+      "commanders": 1,
+      "adjacentIndices": [
+        82,
+        72,
+        65,
+        18
+      ],
+      "flags": {
+        "bloodMoon": false,
+        "underAttack": false,
+        "rawKeys": []
+      }
+    },
+    {
+      "index": 71,
+      "blockX": 6,
+      "blockY": 4,
+      "captured": "2026-12-13T17:45:55Z",
+      "faction": "Maraketh",
+      "account": "nemausus#3459",
+      "relativeStrength": 1,
+      "commanders": 6,
+      "adjacentIndices": [
+        54,
+        58,
+        38
+      ],
+      "flags": {
+        "bloodMoon": false,
+        "underAttack": false,
+        "rawKeys": []
+      }
+    },
+    {
+      "index": 74,
+      "blockX": -9,
+      "blockY": 1,
+      "captured": "2026-12-15T01:15:30Z",
+      "faction": "Ezomyte",
+      "account": "Freyalise25#3051",
+      "relativeStrength": 1,
+      "commanders": 1,
+      "adjacentIndices": [
+        31
+      ],
+      "flags": {
+        "bloodMoon": false,
+        "underAttack": false,
+        "rawKeys": []
+      }
+    },
+    {
+      "index": 75,
+      "blockX": -18,
+      "blockY": 0,
+      "captured": "2026-12-16T00:03:10Z",
+      "faction": "Ezomyte",
+      "account": "tom333#4063",
+      "relativeStrength": 1,
+      "commanders": 0,
+      "adjacentIndices": [
+        79,
+        13
+      ],
+      "flags": {
+        "bloodMoon": false,
+        "underAttack": false,
+        "rawKeys": []
+      }
+    },
+    {
+      "index": 77,
+      "blockX": -7,
+      "blockY": 6,
+      "captured": "2026-12-15T03:00:11Z",
+      "faction": "Ezomyte",
+      "account": "Entallia#6785",
+      "relativeStrength": 1,
+      "commanders": 0,
+      "adjacentIndices": [
+        84,
+        46,
+        65
+      ],
+      "flags": {
+        "bloodMoon": false,
+        "underAttack": false,
+        "rawKeys": []
+      }
+    },
+    {
+      "index": 79,
+      "blockX": -19,
+      "blockY": 1,
+      "captured": "2026-12-16T00:53:34Z",
+      "faction": "Ezomyte",
+      "account": "tom333#4063",
+      "relativeStrength": 1,
+      "commanders": 0,
+      "adjacentIndices": [
+        75,
+        13,
+        76
+      ],
+      "flags": {
+        "bloodMoon": false,
+        "underAttack": false,
+        "rawKeys": []
+      }
+    },
+    {
+      "index": 80,
+      "blockX": 11,
+      "blockY": 10,
+      "captured": "2026-12-16T12:34:06Z",
+      "faction": "Karui",
+      "account": "ImDoom#2534",
+      "relativeStrength": 1,
+      "commanders": 0,
+      "adjacentIndices": [
+        66,
+        93,
+        37,
+        23,
+        63,
+        34
+      ],
+      "flags": {
+        "bloodMoon": false,
+        "underAttack": false,
+        "rawKeys": []
+      }
+    },
+    {
+      "index": 81,
+      "blockX": -2,
+      "blockY": 13,
+      "captured": "2026-12-17T02:31:08Z",
+      "faction": "Ezomyte",
+      "account": "챠르딘#0614",
+      "relativeStrength": 1,
+      "commanders": 0,
+      "adjacentIndices": [
+        98,
+        41,
+        30,
+        24,
+        3,
+        99,
+        7
+      ],
+      "flags": {
+        "bloodMoon": false,
+        "underAttack": false,
+        "rawKeys": []
+      }
+    },
+    {
+      "index": 82,
+      "blockX": -11,
+      "blockY": 10,
+      "captured": "2026-12-17T02:32:13Z",
+      "faction": "Ezomyte",
+      "account": "Entallia#6785",
+      "relativeStrength": 1,
+      "commanders": 0,
+      "adjacentIndices": [
+        69,
+        18,
+        72,
+        64
+      ],
+      "flags": {
+        "bloodMoon": false,
+        "underAttack": false,
+        "rawKeys": []
+      }
+    },
+    {
+      "index": 83,
+      "blockX": -13,
+      "blockY": 6,
+      "captured": "2026-12-15T21:07:44Z",
+      "faction": "Ezomyte",
+      "account": "Freyalise25#3051",
+      "relativeStrength": 1,
+      "commanders": 0,
+      "adjacentIndices": [
+        70,
+        64,
+        16
+      ],
+      "flags": {
+        "bloodMoon": false,
+        "underAttack": false,
+        "rawKeys": []
+      }
+    },
+    {
+      "index": 84,
+      "blockX": -9,
+      "blockY": 6,
+      "captured": "2026-12-15T00:37:58Z",
+      "faction": "Ezomyte",
+      "account": "Entallia#6785",
+      "relativeStrength": 1,
+      "commanders": 0,
+      "adjacentIndices": [
+        77,
+        46
+      ],
+      "flags": {
+        "bloodMoon": false,
+        "underAttack": false,
+        "rawKeys": []
+      }
+    },
+    {
+      "index": 86,
+      "blockX": -2,
+      "blockY": 7,
+      "captured": "2026-12-13T17:45:28Z",
+      "faction": "Karui",
+      "account": "Bailog#5918",
+      "relativeStrength": 0.825297,
+      "commanders": 3,
+      "adjacentIndices": [
+        50,
+        97,
+        7
+      ],
+      "flags": {
+        "bloodMoon": false,
+        "underAttack": false,
+        "rawKeys": []
+      }
+    },
+    {
+      "index": 87,
+      "blockX": 7,
+      "blockY": 14,
+      "captured": "2026-12-16T03:28:33Z",
+      "faction": "Maraketh",
+      "account": "Sovex93#6528",
+      "relativeStrength": 1,
+      "commanders": 2,
+      "adjacentIndices": [
+        51,
+        22,
+        39,
+        21
+      ],
+      "flags": {
+        "bloodMoon": false,
+        "underAttack": false,
+        "rawKeys": []
+      }
+    },
+    {
+      "index": 88,
+      "blockX": 0,
+      "blockY": 21,
+      "captured": "2026-12-16T22:42:18Z",
+      "faction": "Karui",
+      "account": "Chrol#8869",
+      "relativeStrength": 1,
+      "commanders": 0,
+      "adjacentIndices": [
+        94,
+        35,
+        95
+      ],
+      "flags": {
+        "bloodMoon": false,
+        "underAttack": false,
+        "rawKeys": []
+      }
+    },
+    {
+      "index": 92,
+      "blockX": 5,
+      "blockY": 21,
+      "captured": "2026-12-16T18:10:51Z",
+      "faction": "Karui",
+      "account": "Chrol#8869",
+      "relativeStrength": 0.953122,
+      "commanders": 0,
+      "adjacentIndices": [
+        61,
+        5,
+        94
+      ],
+      "flags": {
+        "bloodMoon": false,
+        "underAttack": false,
+        "rawKeys": []
+      }
+    },
+    {
+      "index": 94,
+      "blockX": 2,
+      "blockY": 20,
+      "captured": "2026-12-16T19:59:22Z",
+      "faction": "Karui",
+      "account": "Chrol#8869",
+      "relativeStrength": 1,
+      "commanders": 0,
+      "adjacentIndices": [
+        95,
+        88,
+        61,
+        92,
+        35,
+        57
+      ],
+      "flags": {
+        "bloodMoon": false,
+        "underAttack": false,
+        "rawKeys": []
+      }
+    }
+  ]
+}
