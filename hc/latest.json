@@ -1,8 +1,8 @@
 {
   "league": "hc",
   "leagueApiName": "HC Conquerors of Wraeclast",
-  "lastUpdate": "2026-12-17T03:42:59Z",
-  "fetchedAt": "2026-12-17T03:49:49.358Z",
+  "lastUpdate": "2026-12-17T04:30:34Z",
+  "fetchedAt": "2026-12-17T04:37:56.905Z",
   "castles": [
     {
       "index": 0,
@@ -54,7 +54,7 @@
       "captured": "2026-12-15T11:56:09Z",
       "faction": "Karui",
       "account": "PinkApple#1905",
-      "relativeStrength": 0.863049,
+      "relativeStrength": 0.85155,
       "commanders": 1,
       "adjacentIndices": [
         63,
@@ -78,8 +78,8 @@
       "captured": "2026-12-14T23:26:20Z",
       "faction": "Ezomyte",
       "account": "Phoenixvini#7395",
-      "relativeStrength": 0.935054,
-      "commanders": 1,
+      "relativeStrength": 0.931314,
+      "commanders": 2,
       "adjacentIndices": [
         70,
         32,
@@ -125,6 +125,25 @@
       "relativeStrength": 1,
       "commanders": 4,
       "adjacentIndices": [],
+      "flags": {
+        "bloodMoon": false,
+        "underAttack": false,
+        "rawKeys": []
+      }
+    },
+    {
+      "index": 20,
+      "blockX": -11,
+      "blockY": 4,
+      "captured": "2026-12-17T04:30:34Z",
+      "faction": "Karui",
+      "account": "Zulfey#0260",
+      "relativeStrength": 1,
+      "commanders": 0,
+      "adjacentIndices": [
+        29,
+        51
+      ],
       "flags": {
         "bloodMoon": false,
         "underAttack": false,
@@ -183,7 +202,7 @@
       "captured": "2026-12-16T14:03:51Z",
       "faction": "Karui",
       "account": "Zulfey#0260",
-      "relativeStrength": 0.937053,
+      "relativeStrength": 0.933485,
       "commanders": 1,
       "adjacentIndices": [
         20,
@@ -220,7 +239,7 @@
       "captured": "2026-12-16T00:02:44Z",
       "faction": "Ezomyte",
       "account": "Mragrav#7220",
-      "relativeStrength": 0.031521,
+      "relativeStrength": 0.00376411,
       "commanders": 0,
       "adjacentIndices": [
         5,
@@ -244,7 +263,7 @@
       "captured": "2026-12-16T14:28:26Z",
       "faction": "Karui",
       "account": "rdqq1#6302",
-      "relativeStrength": 0.922376,
+      "relativeStrength": 0.910481,
       "commanders": 1,
       "adjacentIndices": [
         91,
@@ -331,7 +350,7 @@
       "captured": "2026-12-15T13:12:31Z",
       "faction": "Karui",
       "account": "PinkApple#1905",
-      "relativeStrength": 0.861646,
+      "relativeStrength": 0.857681,
       "commanders": 0,
       "adjacentIndices": [
         63,
@@ -371,7 +390,7 @@
       "captured": "2026-12-16T07:48:13Z",
       "faction": "Ezomyte",
       "account": "HardlineTM#7472",
-      "relativeStrength": 0.938907,
+      "relativeStrength": 0.934942,
       "commanders": 0,
       "adjacentIndices": [
         93,
@@ -414,7 +433,7 @@
       "captured": "2026-12-15T14:25:51Z",
       "faction": "Karui",
       "account": "PinkApple#1905",
-      "relativeStrength": 0.850235,
+      "relativeStrength": 0.838339,
       "commanders": 0,
       "adjacentIndices": [
         57,
@@ -438,7 +457,7 @@
       "captured": "2026-12-17T02:34:31Z",
       "faction": "Ezomyte",
       "account": "nexusdao2#3904",
-      "relativeStrength": 0.971472,
+      "relativeStrength": 0.951646,
       "commanders": 0,
       "adjacentIndices": [
         82,
@@ -462,8 +481,8 @@
       "captured": "2026-12-15T00:54:18Z",
       "faction": "Karui",
       "account": "oilsongoil#6741",
-      "relativeStrength": 0.87575,
-      "commanders": 2,
+      "relativeStrength": 0.872518,
+      "commanders": 1,
       "adjacentIndices": [
         5,
         32
@@ -542,7 +561,7 @@
       "captured": "2026-12-16T15:16:40Z",
       "faction": "Karui",
       "account": "고려인#6688",
-      "relativeStrength": 0.817686,
+      "relativeStrength": 0.806186,
       "commanders": 1,
       "adjacentIndices": [
         60,
@@ -562,7 +581,7 @@
       "captured": "2026-12-16T10:58:28Z",
       "faction": "Ezomyte",
       "account": "HardlineTM#7472",
-      "relativeStrength": 0.807353,
+      "relativeStrength": 0.795457,
       "commanders": 0,
       "adjacentIndices": [
         60,
