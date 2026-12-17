@@ -1,6 +1,12 @@
 import { describe, expect, it } from "vitest";
 import { resolveLeague } from "../leagues";
-import { fetchLiveCastles, normalizeFlags, parseRawCastlesPayload, summarizeSnapshot } from "../poe-api";
+import {
+  fetchLiveCastles,
+  normalizeFlags,
+  parseCacheControlMaxAge,
+  parseRawCastlesPayload,
+  summarizeSnapshot,
+} from "../poe-api";
 
 describe("poe-api normalization", () => {
   const league = resolveLeague("conquerors")!;
@@ -130,5 +136,13 @@ describe("poe-api normalization", () => {
     expect(snap.castles[0].index).toBe(0);
     expect(snap.castles[0].account).toBe("First#1");
     expect(snap.castles[0].commanders).toBe(0);
+  });
+
+  it("parses and clamps GGG Cache-Control max-age header safely", () => {
+    expect(parseCacheControlMaxAge("max-age=249")).toBe(249);
+    expect(parseCacheControlMaxAge("public, max-age=12")).toBe(15);
+    expect(parseCacheControlMaxAge("max-age=900")).toBe(300);
+    expect(parseCacheControlMaxAge(null)).toBe(60);
+    expect(parseCacheControlMaxAge("no-cache")).toBe(60);
   });
 });

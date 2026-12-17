@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Box, Compass, Flame, History, Layers, Map as MapIcon, Radar, Search } from "lucide-react";
@@ -33,10 +33,12 @@ interface CastlesApiResponse {
   snapshot: WarSnapshot;
   summary: WarSummary;
   stale: boolean;
+  nextRefreshSec?: number;
   error?: string;
 }
 
-const REFRESH_INTERVAL_SEC = 300;
+const DEFAULT_REFRESH_SEC = 120;
+const ERROR_RETRY_SEC = 30;
 
 export function WarDashboard() {
   const router = useRouter();
@@ -53,7 +55,8 @@ export function WarDashboard() {
   const [stale, setStale] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
-  const [secondsToRefresh, setSecondsToRefresh] = useState(REFRESH_INTERVAL_SEC);
+  const [secondsToRefresh, setSecondsToRefresh] = useState(DEFAULT_REFRESH_SEC);
+  const activeFetchRef = useRef<AbortController | null>(null);
 
   const [selectedCastleIndex, setSelectedCastleIndex] = useState<number | null>(
     Number.isFinite(initialCastle) ? initialCastle : null
@@ -65,49 +68,77 @@ export function WarDashboard() {
   const [flagsOnly, setFlagsOnly] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
 
-  const loadData = useCallback(async (targetLeague: LeagueSlug, signal?: AbortSignal) => {
-    setLoading(true);
-    setErrorMsg(null);
-    try {
-      const [castlesRes, historyRes] = await Promise.all([
-        fetch(`/api/castles?league=${encodeURIComponent(targetLeague)}`, { signal }),
-        fetch(`/api/history?league=${encodeURIComponent(targetLeague)}`, { signal }),
-      ]);
-
-      if (signal?.aborted) return;
-
-      if (!castlesRes.ok) {
-        throw new Error(`Castles API failed with HTTP ${castlesRes.status}`);
+  const loadData = useCallback(
+    async (targetLeague: LeagueSlug, options?: { manual?: boolean; signal?: AbortSignal }) => {
+      const manual = Boolean(options?.manual);
+      let controller: AbortController | null = null;
+      let signal = options?.signal;
+      if (!signal) {
+        activeFetchRef.current?.abort();
+        controller = new AbortController();
+        activeFetchRef.current = controller;
+        signal = controller.signal;
       }
 
-      const castlesData = (await castlesRes.json()) as CastlesApiResponse;
-      if (signal?.aborted) return;
+      setLoading(true);
+      setErrorMsg(null);
+      try {
+        const refreshSuffix = manual ? "&refresh=1" : "";
+        const [castlesRes, historyRes] = await Promise.all([
+          fetch(`/api/castles?league=${encodeURIComponent(targetLeague)}${refreshSuffix}`, {
+            signal,
+            cache: "no-store",
+          }),
+          fetch(`/api/history?league=${encodeURIComponent(targetLeague)}`, {
+            signal,
+            cache: manual ? "no-store" : "default",
+          }),
+        ]);
 
-      setSnapshot(castlesData.snapshot);
-      setSummary(castlesData.summary);
-      setStale(Boolean(castlesData.stale));
-      if (castlesData.error) setErrorMsg(castlesData.error);
+        if (signal.aborted) return;
 
-      if (historyRes.ok) {
-        const histData = (await historyRes.json()) as HistoryBundle;
-        if (!signal?.aborted) setHistory(histData);
-      } else {
-        setHistory(null);
+        if (!castlesRes.ok) {
+          throw new Error(`Castles API failed with HTTP ${castlesRes.status}`);
+        }
+
+        const ageSec = Number(castlesRes.headers.get("age") ?? 0) || 0;
+        const castlesData = (await castlesRes.json()) as CastlesApiResponse;
+        if (signal.aborted) return;
+
+        setSnapshot(castlesData.snapshot);
+        setSummary(castlesData.summary);
+        setStale(Boolean(castlesData.stale));
+        if (castlesData.error) setErrorMsg(castlesData.error);
+
+        if (historyRes.ok) {
+          const histData = (await historyRes.json()) as HistoryBundle;
+          if (!signal.aborted) setHistory(histData);
+        } else {
+          setHistory(null);
+        }
+
+        const serverNext =
+          typeof castlesData.nextRefreshSec === "number" && Number.isFinite(castlesData.nextRefreshSec)
+            ? castlesData.nextRefreshSec
+            : DEFAULT_REFRESH_SEC;
+        setSecondsToRefresh(Math.max(20, Math.min(300, Math.round(serverNext - ageSec))));
+      } catch (err) {
+        if (err instanceof DOMException && err.name === "AbortError") return;
+        if (signal.aborted) return;
+        setErrorMsg(err instanceof Error ? err.message : "Failed to load Atlas war telemetry.");
+        setSecondsToRefresh(ERROR_RETRY_SEC);
+      } finally {
+        if (!signal.aborted) setLoading(false);
       }
-
-      setSecondsToRefresh(REFRESH_INTERVAL_SEC);
-    } catch (err) {
-      if (err instanceof DOMException && err.name === "AbortError") return;
-      if (signal?.aborted) return;
-      setErrorMsg(err instanceof Error ? err.message : "Failed to load Atlas war telemetry.");
-    } finally {
-      if (!signal?.aborted) setLoading(false);
-    }
-  }, []);
+    },
+    []
+  );
 
   useEffect(() => {
     const controller = new AbortController();
-    void loadData(league, controller.signal);
+    activeFetchRef.current?.abort();
+    activeFetchRef.current = controller;
+    void loadData(league, { signal: controller.signal });
     return () => controller.abort();
   }, [league, loadData]);
 
@@ -121,7 +152,9 @@ export function WarDashboard() {
   useEffect(() => {
     if (secondsToRefresh !== 0) return;
     const controller = new AbortController();
-    void loadData(league, controller.signal);
+    activeFetchRef.current?.abort();
+    activeFetchRef.current = controller;
+    void loadData(league, { signal: controller.signal });
     return () => controller.abort();
   }, [secondsToRefresh, league, loadData]);
 
@@ -166,7 +199,7 @@ export function WarDashboard() {
         stale={stale}
         secondsToRefresh={secondsToRefresh}
         loading={loading}
-        onManualRefresh={() => void loadData(league)}
+        onManualRefresh={() => void loadData(league, { manual: true })}
       />
 
       <main className="mx-auto w-full max-w-[1440px] flex-1 px-4 py-5 sm:px-6">

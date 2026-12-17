@@ -198,16 +198,26 @@ export function summarizeSnapshot(snapshot: WarSnapshot): WarSummary {
   };
 }
 
+export function parseCacheControlMaxAge(header: string | null): number {
+  if (!header) return 60;
+  const match = header.match(/max-age=(\d+)/i);
+  if (!match) return 60;
+  const parsed = Number(match[1]);
+  if (!Number.isFinite(parsed)) return 60;
+  return Math.min(300, Math.max(15, Math.floor(parsed)));
+}
+
 export async function fetchLiveCastles(
   league: LeagueDef,
   fetchImpl: typeof fetch = fetch
-): Promise<{ snapshot: WarSnapshot; summary: WarSummary }> {
+): Promise<{ snapshot: WarSnapshot; summary: WarSummary; cacheMaxAgeSec: number }> {
   const url = buildGggCastlesUrl(league);
   const res = await fetchImpl(url, {
     headers: {
       Accept: "application/json",
       "User-Agent": "PoE2-Conquerors-War-Map/1.0 (+https://github.com)",
     },
+    cache: "no-store",
     signal: AbortSignal.timeout(8000),
   });
 
@@ -215,8 +225,9 @@ export async function fetchLiveCastles(
     throw new Error(`GGG API returned HTTP ${res.status} for ${league.apiName}`);
   }
 
+  const cacheMaxAgeSec = parseCacheControlMaxAge(res.headers.get("cache-control"));
   const raw = (await res.json()) as unknown;
   const snapshot = parseRawCastlesPayload(raw, league);
   const summary = summarizeSnapshot(snapshot);
-  return { snapshot, summary };
+  return { snapshot, summary, cacheMaxAgeSec };
 }
