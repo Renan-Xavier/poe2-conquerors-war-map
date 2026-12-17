@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+:root {
+  --bg-obsidian: #0a0b0e;
+  --bg-iron: #12141a;
+  --bg-slate: #191c24;
+  --accent-gold: #c89b3c;
+  --accent-gold-bright: #e6be6a;
+  --accent-blood: #dc2626;
+  --text-parchment: #ece4d4;
+  --text-muted: #9aa0ae;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--bg-obsidian);
+    color: var(--text-parchment);
+    font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  }
+}
+
+.font-display {
+  font-family: var(--font-cinzel), Georgia, serif;
+}
+
+.font-mono-tech {
+  font-family: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
+}
+
+.poe-panel {
+  background: linear-gradient(180deg, rgba(25, 28, 36, 0.94) 0%, rgba(14, 16, 22, 0.96) 100%);
+  border: 1px solid rgba(200, 155, 60, 0.24);
+  box-shadow:
+    inset 0 1px 0 rgba(230, 190, 106, 0.12),
+    0 12px 32px rgba(0, 0, 0, 0.55);
+}
+
+.poe-gold-divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(200, 155, 60, 0.55) 20%,
+    rgba(230, 190, 106, 0.85) 50%,
+    rgba(200, 155, 60, 0.55) 80%,
+    transparent 100%
+  );
+}
+
+@keyframes bloodPulse {
+  0%,
+  100% {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.35;
+    transform: scale(1.38);
+  }
+}
+
+.animate-blood-pulse {
+  animation: bloodPulse 2s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* Transparent body mode for OBS Browser Source (/overlay) */
+html.obs-transparent,
+html.obs-transparent body {
+  background: transparent !important;
+  background-color: transparent !important;
+  overflow: hidden !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
